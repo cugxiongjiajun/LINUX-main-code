@@ -1,0 +1,53 @@
+# ------------------------------------
+
+# @ project     :WRF-Chem-EC
+# @ Author      :JJXiong
+# @ EndTime     :2024/8/25
+# @ Email       :2361657963@qq.com
+
+# ------------------------------------
+
+import netCDF4 as nc
+import numpy as np
+from datetime import datetime
+import matplotlib.pyplot as plt
+import Nio
+from wrf import getvar,to_np,ALL_TIMES
+
+
+# ------------------------------------
+
+def read_WF_data(inpath,year,mon,day):
+    time = f"{year}-{mon}-{day}"
+    date = datetime.strptime(time, "%Y-%m-%d").date()
+    b = str(date)
+    c = b.split('-')
+    filename=(f"wrfout_d02_{c[0]}-{c[1]}-{c[2]}_12:00:00")
+    data = nc.Dataset(inpath + filename, "r")
+    EC550 = to_np(getvar(data,"EXTCOF55",timeidx=ALL_TIMES, method="cat"))
+    height_agl = to_np(getvar(data, "height"))
+    lat = to_np(getvar(data, "lat"))
+    lon = to_np(getvar(data, "lon")) 
+    EC550 = np.nanmean(EC550,axis=0)
+
+    return EC550,height_agl/1000,lat,lon
+
+
+if __name__=="__main__":
+    input_path="/data3/jjxiong/WRF-Chem/WRF-3.9/run-03/"
+    output_path="/data2/jjxiong/figure/WRF-Chem/resample_level/run34/"
+    year=2012
+    mon=7
+    agl_mon_mean = np.zeros(44)
+    for day in range(2,31):
+        ec,agl,lat,lon = read_WF_data(input_path,year,mon,day)
+        for z in range(agl.shape[0]):
+            agl_z = []
+            for i in range(agl.shape[1]):
+                for j in range(agl.shape[2]):
+                    agl_z.append(agl[z,i,j])
+            agl_z = np.mean(agl_z)
+            agl_mon_mean[z] = agl_z
+    
+    
+    print(agl_mon_mean)

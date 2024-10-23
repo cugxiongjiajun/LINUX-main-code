@@ -1,0 +1,12 @@
+#!/bin/bash
+#SBATCH -J GM_species
+#SBATCH -N 1
+#SBATCH -c 2
+#SBATCH -p ALL
+#SBATCH --nodelist=node01
+#SBATCH --mail-type=END
+#SBATCH --mail-user=2361657963@qq.com
+python GEOS_species_EC.py
+
+
+

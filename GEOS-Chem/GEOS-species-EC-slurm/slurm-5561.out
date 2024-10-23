@@ -1,0 +1,4 @@
+Traceback (most recent call last):
+  File "GEOS_species_EC.py", line 10, in <module>
+    import netCDF4 as nc
+ModuleNotFoundError: No module named 'netCDF4'

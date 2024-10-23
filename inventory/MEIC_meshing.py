@@ -1,0 +1,126 @@
+# ------------------------------------
+
+# @ project     :MEIC-meshing
+# @ Author      :JJXiong
+# @ StateTime   :2024/3/21
+# @ Email       :2361657963@qq.com
+
+# ------------------------------------
+
+import glob
+import numpy as np
+import Nio
+import os
+import shutil
+import netCDF4 as nc
+
+# ------------------------------------
+
+def save_MEIC_meshing_5(ent_dir,out_dir):
+    #清空输出路径
+    if os.path.exists(out_dir):
+        files = os.listdir(out_dir)
+        if files:
+            for file in files:
+                file_path = os.path.join(out_dir, file)
+                if os.path.isfile(file_path):
+                    os.remove(file_path)
+                elif os.path.isdir(file_path):
+                    shutil.rmtree(file_path)
+            print("Files removed successfully from the directory:", out_dir)
+        else:
+            print("No files found in the directory:", out_dir)
+    else:
+        print("Directory does not exist.")
+    for i, j in zip(['*BC*', '*CO[!2]*', '*CO2*', '*NH3*', '*NOx*', '*[!V]OC*', '*PM2.5*', '*PMcoarse*', '*ALD*',
+                    '*CSL*', '*ETH*', '*GLY*', '*HC3*', '*HC5*', '*HC8*', '*HCHO*',
+                    '*ISO*', '*KET*', '*MACR*', '*MGLY*', '*MVK*', '*NR*', '*NVOL*',
+                    '*OL2*', '*OLI*', '*OLT*', '*ORA1*', '*ORA2*', '*TOL*', '*XYL*', '*SO2*', '*VOC*', ],
+                    ['BC', 'CO', 'CO2', 'NH3', 'NOx', 'OC', 'PM2.5','PM10', 'PMcoarse', 'ALD',
+                    'CSL', 'ETH', 'GLY', 'HC3', 'HC5', 'HC8', 'HCHO',
+                    'ISO', 'KET', 'MACR', 'MGLY', 'MVK', 'NR','NVOL',
+                    'OL2', 'OLI', 'OLT', 'ORA1', 'ORA2', 'TOL', 'XYL', 'SO2', 'VOC', ]):
+        # new:2016_1_agriculture_BC.nc
+        # old:2016_01__agriculture__BC.nc
+        try:
+            fn_act = glob.glob(ent_dir+'/*_agr*_' +j+".nc" )[0]
+            fn_idt = glob.glob(ent_dir+'/*_ind*_' +j+".nc" )[0]
+            fn_pwr = glob.glob(ent_dir+'/*_pow*_' +j+".nc" )[0]
+            fn_rdt = glob.glob(ent_dir+'/*_res*_' +j+".nc" )[0]
+            fn_tpt = glob.glob(ent_dir+'/*_tra*_' +j+".nc" )[0]
+        except:
+            fn_act = glob.glob(ent_dir+"/*_agr*_PM25.nc" )[0]   # 新旧文件一个是pm2.5一个是pm25
+            fn_idt = glob.glob(ent_dir+"/*_ind*_PM25.nc" )[0]
+            fn_pwr = glob.glob(ent_dir+"/*_pow*_PM25.nc" )[0]
+            fn_rdt = glob.glob(ent_dir+"/*_res*_PM25.nc" )[0]
+            fn_tpt = glob.glob(ent_dir+"/*_tra*_PM25.nc" )[0]
+
+        f_act = Nio.open_file(fn_act)
+        f_idt = Nio.open_file(fn_idt)
+        f_pwr = Nio.open_file(fn_pwr)
+        f_rdt = Nio.open_file(fn_rdt)
+        f_tpt = Nio.open_file(fn_tpt)
+
+        act = f_act.variables['z'][:].reshape((200, 320),)[::-1]
+        act = np.where(act > 0.0, act*1, 0.0)
+        idt = f_idt.variables['z'][:].reshape((200, 320),)[::-1]
+        idt = np.where(idt > 0.0, idt*1, 0.0)
+        pwr = f_pwr.variables['z'][:].reshape((200, 320),)[::-1]
+        pwr = np.where(pwr > 0.0, pwr*1, 0.0)
+        rdt = f_rdt.variables['z'][:].reshape((200, 320),)[::-1]
+        rdt = np.where(rdt > 0.0, rdt*1, 0.0)
+        tpt = f_tpt.variables['z'][:].reshape((200, 320),)[::-1]
+        tpt = np.where(tpt > 0.0, tpt*1, 0.0)
+
+        sum5 = act + idt + pwr + rdt + tpt
+        
+        lon = np.arange(70.125, 150, 0.25, dtype=np.float32)
+        lat = np.arange(10.125, 60, 0.25, dtype=np.float32)
+        #lon, lat = np.meshgrid(lon, lat)
+
+        f = Nio.open_file(out_dir+'/'+j+'.nc','c')
+
+        f.title = f'MEIC {j} monthly emissions data'
+        f.Contact = '2361657963@qq.com'
+        f.Conventions = 'COARDS'
+        f.Filename = f'{j}.nc'
+        f.History = '2024-3-22'
+
+        f.create_dimension('lon',320)
+        f.create_dimension('lat',200)
+        f.create_dimension('time',None)
+        
+        f.create_variable(f'{j}','f',('time','lat','lon',))
+        f.create_variable('lon','f',('lon',))
+        f.create_variable('lat','f',('lat',))
+        f.create_variable('time','f',('time',))
+        
+        f.variables[f'{j}'].units = 'Mg/month'
+        f.variables['lon'].units = 'degrees_east'
+        f.variables['lat'].units = 'degrees_north'
+        f.variables['time'].units = 'days since 2012-07-01 00:00:00'
+
+        f.variables[f'{j}'].long_name = "Total monthly {j} emissions of five department"
+        f.variables['lon'].long_name = "Longitude"
+        f.variables['lat'].long_name = "Latitude"
+        f.variables['time'].long_name = "time"
+
+        f.variables['lon'].axis = "X"
+        f.variables['lat'].axis = "Y"
+        f.variables['time'].axis = "T"
+
+        f.variables['lon'][:] = lon
+        f.variables['lat'][:] = lat
+        f.variables[f'{j}'][:] = sum5
+        f.variables['time'][:] = 0
+
+        f.close()
+        
+    print('----------!!!meshing success!!!----------')
+
+        
+
+
+if __name__=="__main__":
+    MEIC_201207=save_MEIC_meshing_5('/data3/jjxiong/MEIC/2012-RADM2/07-RADM2','/data/jjxiong/MEIC/201207')
+

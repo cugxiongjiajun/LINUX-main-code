@@ -1,0 +1,10 @@
+fatal:Could not create (/data2/jjxiong/GEOS-Chem_out/02-MEIC/PBL_unlocal_spin_up_resample_species/resample-EC-AODHyg532nm_BCPI-20110701.nc)
+1
+Traceback (most recent call last):
+  File "GEOS_species_EC.py", line 152, in <module>
+    save_model(input_filename,year,mon,day,out_filename,var)
+  File "GEOS_species_EC.py", line 94, in save_model
+    newfile=Nio.open_file(out_filename+f'resample-EC-{var}-{c[0]}{c[1]}{c[2]}'+'.nc','c')
+  File "/home/jjxiong/miniconda3/envs/python377/lib/python3.7/site-packages/PyNIO/Nio.py", line 751, in open_file
+    file = _nio.open_file(filename,mode,options,history,format)
+Nio.NIOError: Unable to open file

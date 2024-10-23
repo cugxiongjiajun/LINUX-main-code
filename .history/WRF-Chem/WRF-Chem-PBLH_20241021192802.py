@@ -1,0 +1,65 @@
+# ------------------------------------
+
+# @ project     :WRF-Chem-PBLH
+# @ Author      :JJXiong
+# @ EndTime     :2024/6/7
+# @ Email       :2361657963@qq.com
+
+# ------------------------------------
+
+import netCDF4 as nc
+import numpy as np
+from datetime import datetime
+import matplotlib.pyplot as plt
+from wrf import getvar,to_np,ALL_TIMES
+
+# ------------------------------------
+
+def read_PBL_day(inputpath,year,mon,day):
+    time = f"{year}-{mon}-{day}"
+    date = datetime.strptime(time, "%Y-%m-%d").date()
+    b = str(date)
+    c = b.split('-')
+    filename=(f"wrfout_d02_{c[0]}-{c[1]}-{c[2]}_12:00:00")
+    data = nc.Dataset(inputpath + filename, "r")
+    pblh = to_np(getvar(data,"PBLH",timeidx=ALL_TIMES, method="cat"))
+    hgt = to_np(getvar(data,"HGT",timeidx=ALL_TIMES, method="cat"))
+    t2 = to_np(getvar(data,"T2",timeidx=ALL_TIMES, method="cat"))
+    pblh = np.array(np.nanmean(pblh,axis=0))
+    hgt = np.array(np.nanmean(hgt,axis=0))
+
+    return pblh,hgt
+
+def read_PBL_mon(inputpath,year,mon):
+    d = datetime.strptime("%s%s"%(year,mon), "%Y%m").date()
+    b = str(d)
+    c = b.split('-')
+    PBLH_mon = []
+    HGT_mon = []
+    for day in range(2,31):
+        PBLH_day,HGT_day = read_PBL_day(inputpath,year,mon,day)
+        PBLH_day_mean = np.mean(PBLH_day)
+        HGT_day_mean = np.mean(HGT_day)
+        PBLH_mon.append(PBLH_day_mean)
+        HGT_mon.append(HGT_day_mean)
+    PBLH_mon_mean = np.nanmean(PBLH_mon)
+    HGT_mon_mean = np.nanmean(HGT_mon)
+
+    return PBLH_mon_mean,HGT_mon_mean
+
+
+
+
+
+
+if __name__=="__main__":
+    input_path = '/data3/jjxiong/WRF-Chem/WRF-3.9/run-35/'
+    year = 2017
+    mon = 7
+    PBLH_mean,HGT_mean = read_PBL_mon(input_path,year,mon)
+    
+    
+    print(PBLH_mean)
+    print(HGT_mean)
+
+    

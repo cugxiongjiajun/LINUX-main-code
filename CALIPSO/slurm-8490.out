@@ -1,0 +1,10 @@
+60632
+(198,) (198,)
+Traceback (most recent call last):
+  File "/home/jjxiong/code/CALIPSO/test2.py", line 766, in <module>
+    ec=np.stack(ec)
+       ^^^^^^^^^^^^
+  File "/home/jjxiong/miniconda3/envs/python3116/lib/python3.11/site-packages/numpy/core/shape_base.py", line 449, in stack
+    raise ValueError('all input arrays must have the same shape')
+ValueError: all input arrays must have the same shape
+srun: error: node02: task 0: Exited with exit code 1

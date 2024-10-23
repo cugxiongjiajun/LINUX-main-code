@@ -1,0 +1,69 @@
+#!/bin/bash
+
+sbatch <<EOT
+#!/bin/bash
+#SBATCH -J G-BC-MEIC
+#SBATCH -N 1
+#SBATCH -c 2
+#SBATCH -p ALL
+#SBATCH --mail-type=END
+#SBATCH --mail-user=2361657963@qq.com
+python GEOS_BCPI_EC.py
+EOT
+
+sbatch <<EOT
+#!/bin/bash
+#SBATCH -J G-OCPI-MEIC
+#SBATCH -N 1
+#SBATCH -c 2
+#SBATCH -p ALL
+#SBATCH --mail-type=END
+#SBATCH --mail-user=2361657963@qq.com
+python GEOS_OCPI_EC.py
+EOT
+
+sbatch <<EOT
+#!/bin/bash
+#SBATCH -J G-DUST-MEIC
+#SBATCH -N 1
+#SBATCH -c 2
+#SBATCH -p ALL
+#SBATCH --mail-type=END
+#SBATCH --mail-user=2361657963@qq.com
+python GEOS_DUST_EC.py
+EOT
+
+sbatch <<EOT
+#!/bin/bash
+#SBATCH -J G-SALA-MEIC
+#SBATCH -N 1
+#SBATCH -c 2
+#SBATCH -p ALL
+#SBATCH --mail-type=END
+#SBATCH --mail-user=2361657963@qq.com
+python GEOS_SALA_EC.py
+EOT
+
+sbatch <<EOT
+#!/bin/bash
+#SBATCH -J G-SALC-MEIC
+#SBATCH -N 1
+#SBATCH -c 2
+#SBATCH -p ALL
+#SBATCH --mail-type=END
+#SBATCH --mail-user=2361657963@qq.com
+python GEOS_SALC_EC.py
+EOT
+
+sbatch <<EOT
+#!/bin/bash
+#SBATCH -J G-SO4-MEIC
+#SBATCH -N 1
+#SBATCH -c 2
+#SBATCH -p ALL
+#SBATCH --mail-type=END
+#SBATCH --mail-user=2361657963@qq.com
+python GEOS_SO4_EC.py
+EOT
+
+
