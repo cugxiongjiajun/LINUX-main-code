@@ -1,0 +1,48 @@
+import netCDF4 as nc
+import numpy as np
+from datetime import datetime
+import matplotlib.pyplot as plt
+from matplotlib.cm import ScalarMappable
+from matplotlib.colors import LinearSegmentedColormap, Normalize, BoundaryNorm
+
+def read_MEIC_data(inputpath,year,mon):
+    d = datetime.strptime("%s%s"%(year,mon), "%Y%m").date()
+    b = str(d)
+    c = b.split('-')
+    filename = f'MEIC-{c[0]}-{c[1]}.nc'
+    data = nc.Dataset(inputpath + filename)
+    lon = data['lon'][:][0]
+    lat = data['lat'][:][0]
+    time = data['time'][:]
+    bc = data['BC'][:]
+    co = data['CO'][:]
+    co2 = data['CO2'][:]
+    nh3 = data['NH3'][:]
+    nox = data['NOx'][:]
+    oc = data['OC'][:]
+    pm25 = data['PM2.5'][:]
+    pm10 = data['PM10'][:]
+    voc = data['VOC'][:]
+    so2 = data['SO2'][:]
+
+    return lon,lat,bc,co,co2,nh3,nox,oc,pm25,pm10,voc,so2
+
+def choose_LL_data(lon,lat,species):
+    #range_LL = (114,119,36,41)
+    range_LL = (114,119,36,41)
+    lon_indices = np.where((lon >= range_LL[0]) & (lon < range_LL[1]))[0]
+    lat_indices = np.where((lat >= range_LL[2]) & (lat < range_LL[3]))[0]
+    species_ll = species[lat_indices[:,np.newaxis], lon_indices]
+
+    return species_ll
+
+
+if __name__=="__main__":
+    for year in [2013,2014,2015,2016,2017,2018,2019,2020]:
+        for mon in [1,2,3,4,5,6,7,8,9,10,11,12]:
+            d = datetime.strptime("%s%s"%(year,mon), "%Y%m").date()
+            b = str(d)
+            c = b.split('-')
+            inputpath_MEIC = f'/data/jjxiong/MEIC/{c[0]}{c[1]}/'
+            lonM,latM,bcM,coM,co2M,nh3M,noxM,ocM,pm25M,pm10M,vocM,so2M = read_MEIC_data(inputpath_MEIC,year,mon)
+            print(bcM.shape)

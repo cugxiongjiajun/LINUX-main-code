@@ -1,0 +1,44 @@
+# ------------------------------------
+
+# @ project     :Resample_MERRA2
+# @ Author      :JJXiong
+# @ EndTime     :2025/10/11
+# @ Email       :2361657963@qq.com
+
+# ------------------------------------
+
+import netCDF4 as nc
+import numpy as np
+from datetime import datetime
+import Resample_GC
+
+# ------------------------------------
+
+def read_CALIOP_data(CALIOP_PATH,year,mon,day):
+    time = f"{year}-{mon}-{day}"
+    date = datetime.strptime(time, "%Y-%m-%d").date()
+    b = str(date)
+    c = b.split('-')
+    f = nc.Dataset(CALIOP_PATH + f'resample-caliop-{c[0]}{c[1]}{c[2]}.nc', 'r')
+    ec_cal = f['EC'][:][:,:,:,1:24]#(时间、经度、维度、高度)
+    lon = f['lon'][:]
+    lat = f['lat'][:]
+    al = f['al'][1:24]
+
+    return lon,lat,ec_cal,al
+
+
+if __name__=="__main__":
+    input_path = '/data2/jjxiong/GC/jjxiong-resample-v/'
+    CALIOP_PATH = '/data2/jjxiong/CAL_L2_AP_4.51_70_150_0_60_resample/'
+    year = 2019
+    mon = 1
+    day = 1
+
+    ec_gc = Resample_GC.read_GC_data(input_path,year,mon,day)[:,1:24,:,:]
+    ec_gc = ec_gc.transpose(0, 3, 2, 1)
+    lon, lat, ec_cal, al = read_CALIOP_data(CALIOP_PATH,year,mon,day)
+
+    print(ec_gc.shape)
+    print(lon.shape, lat.shape, ec_cal.shape, al.shape)
+

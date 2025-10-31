@@ -1,0 +1,36 @@
+# ------------------------------------
+
+# @ project     :WRF-Chem-EC
+# @ Author      :JJXiong
+# @ EndTime     :2025/5/23
+# @ Email       :2361657963@qq.com
+
+# ------------------------------------
+
+import netCDF4 as nc
+import numpy as np
+from datetime import datetime
+import matplotlib.pyplot as plt
+from wrf import getvar,to_np,ALL_TIMES
+import pandas as pd
+from scipy.integrate import simps
+
+
+# ------------------------------------
+
+def read_WF_data(inpath,year,mon,day):
+    time = f"{year}-{mon}-{day}"
+    date = datetime.strptime(time, "%Y-%m-%d").date()
+    b = str(date)
+    c = b.split('-')
+    filename=(f"wrfout_d02_{c[0]}-{c[1]}-{c[2]}_12:00:00")
+    data = nc.Dataset(inpath + filename, "r")
+    PM25 = to_np(getvar(data,"PM2_5_DRY",timeidx=ALL_TIMES, method="cat"))
+    PM10 = to_np(getvar(data,"PM10",timeidx=ALL_TIMES, method="cat"))
+    height_agl = to_np(getvar(data, "height_agl"))
+    lat = to_np(getvar(data, "lat"))
+    lon = to_np(getvar(data, "lon")) 
+    HGT = to_np(getvar(data,"HGT"))
+    z = to_np(getvar(data,'z'))
+
+    return PM25,PM10,height_agl/1000,lat,lon

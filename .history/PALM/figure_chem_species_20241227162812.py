@@ -1,0 +1,93 @@
+# ------------------------------------
+
+# @ project     :PALM-chem-species
+# @ Author      :JJXiong
+# @ EndTime     :2024/12/27
+# @ Email       :2361657963@qq.com
+
+# ------------------------------------
+
+import numpy as np
+from netCDF4 import Dataset
+import netCDF4 as nc
+import matplotlib.pyplot as plt
+import matplotlib as mpl
+from matplotlib.cm import ScalarMappable
+
+# ------------------------------------
+
+#mpl.rcParams["font.family"] = 'Arial'  #默认字体类型
+mpl.rcParams["mathtext.fontset"] = 'cm' #数学文字字体
+mpl.rcParams["font.size"] = 12   #字体大小
+mpl.rcParams["axes.linewidth"] = 1   #轴线边框粗细（默认的太粗了）
+
+f = nc.Dataset('/data2/jjxiong/PALM/palm/current_version/JOBS/chem_wuhan1_1hour/OUTPUT/chem_wuhan1_1hour_3d.000.nc')
+
+x = f.variables["x"][:]
+xu = f.variables["xu"][:]
+y = f.variables["y"][:]
+yv = f.variables["yv"][:]
+time = f.variables["time"][:]
+zu_3d = f.variables["zu_3d"][:]
+#kc_NO2 = f.variables["kc_NO2"][:][6,1,:,:]
+kc_O3 = f.variables["kc_O3"][:][1,1,:,:]
+#kc_NO = f.variables["kc_NO"][:][2,1,:,:]
+kc_PM10 = f.variables["kc_PM10"][:][1,1,:,:]
+
+#NO2
+'''
+for hour in range(0,7):
+    print(hour)
+    kc_NO2 = f.variables["kc_NO2"][:][hour,1,:,:]
+#print("time:",time)
+#print("Z:",zu_3d)
+#print('kc_NO2 shape',kc_NO2.shape)
+#print('NO2 unique:',np.unique(kc_NO2))
+#print('NO2 vmax:',np.max(kc_NO2))
+#print('NO2 vmin:',np.min(kc_NO2))
+
+    fig, ax = plt.subplots(figsize=(10, 8))
+    norm = plt.Normalize(vmin=np.min(f.variables["kc_NO2"][:]), vmax=np.max(f.variables["kc_NO2"][:]))
+    sm = ScalarMappable(cmap='rainbow', norm=norm)
+    sm.set_array([])
+    cax = ax.imshow(kc_NO2, cmap="rainbow", extent=[0, 5000, 0, 5000], interpolation='nearest', norm=norm)
+    fig.colorbar(sm, ax=ax, orientation='vertical', label='NO2(ppm)')
+
+    plt.xlabel('X Coordinate (m)')
+    plt.ylabel('Y Coordinate (m)')
+    plt.title(f'NO2 (Height = 5m) (BJ:2024-01-05-9:{hour}0:00)')
+    plt.xlim(0, 10 * (500 - 1))
+    plt.ylim(0, 10 * (500 - 1))
+
+    #plt.show()
+    plt.savefig(f'/home/jjxiong/figure/PALM/chem_wuhan1/NO2_unify/NO2_5m_BJ_2024_01_05-09:{hour}0.png', dpi=1000, bbox_inches='tight')
+'''
+
+#NO
+
+for hour in range(0,7):
+    print(hour)
+    kc_NO = f.variables["kc_NO"][:][hour,1,:,:]
+#print("time:",time)
+#print("Z:",zu_3d)
+#print('kc_NO shape',kc_NO.shape)
+#print('NO unique:',np.unique(kc_NO))
+#print('NO vmax:',np.max(kc_NO))
+#print('NO vmin:',np.min(kc_NO))
+
+    fig, ax = plt.subplots(figsize=(10, 8))
+    norm = plt.Normalize(vmin=np.min(f.variables["kc_NO"][:]), vmax=np.max(f.variables["kc_NO"][:]))
+    sm = ScalarMappable(cmap='rainbow', norm=norm)
+    sm.set_array([])
+    cax = ax.imshow(kc_NO, cmap="rainbow", extent=[0, 5000, 0, 5000], interpolation='nearest', norm=norm)
+    fig.colorbar(sm, ax=ax, orientation='vertical', label='NO(ppm)')
+
+    plt.xlabel('X Coordinate (m)')
+    plt.ylabel('Y Coordinate (m)')
+    plt.title(f'NO (Height = 5m) (BJ:2024-01-05-9:{hour}0:00)')
+    plt.xlim(0, 10 * (500 - 1))
+    plt.ylim(0, 10 * (500 - 1))
+
+    #plt.show()
+    plt.savefig(f'/home/jjxiong/figure/PALM/chem_wuhan1/NO_unify/NO_5m_BJ_2024_01_05-09:{hour}0.png', dpi=1000, bbox_inches='tight')
+

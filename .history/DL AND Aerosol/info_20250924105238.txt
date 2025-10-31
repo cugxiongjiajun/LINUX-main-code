@@ -1,0 +1,25 @@
+MERRA2.20190131.I3.2x25.nc4
+变量列表: ['time', 'lev', 'lat', 'lon', 'PS', 'PV', 'QV', 'T']
+变量基本信息:
+time: (8,) int32
+lev: (72,) float32
+lat: (91,) float32
+lon: (144,) float32
+PS: (8, 91, 144) float32
+PV: (8, 72, 91, 144) float32
+QV: (8, 72, 91, 144) float32
+T: (8, 72, 91, 144) float32
+
+
+MERRA2.20190101.A3dyn.2x25.nc4
+变量列表: ['time', 'lev', 'lat', 'lon', 'DTRAIN', 'OMEGA', 'RH', 'U', 'V']
+变量基本信息:
+time: (8,) int32
+lev: (72,) float32
+lat: (91,) float32
+lon: (144,) float32
+DTRAIN: (8, 72, 91, 144) float32
+OMEGA: (8, 72, 91, 144) float32
+RH: (8, 72, 91, 144) float32
+U: (8, 72, 91, 144) float32
+V: (8, 72, 91, 144) float32

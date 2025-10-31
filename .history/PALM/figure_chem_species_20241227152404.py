@@ -1,0 +1,40 @@
+# ------------------------------------
+
+# @ project     :PALM-chem-species
+# @ Author      :JJXiong
+# @ EndTime     :2024/12/27
+# @ Email       :2361657963@qq.com
+
+# ------------------------------------
+
+import numpy as np
+from netCDF4 import Dataset
+import netCDF4 as nc
+import matplotlib.pyplot as plt
+import matplotlib as mpl
+from matplotlib.cm import ScalarMappable
+
+# ------------------------------------
+
+mpl.rcParams["font.family"] = 'Arial'  #默认字体类型
+mpl.rcParams["mathtext.fontset"] = 'cm' #数学文字字体
+mpl.rcParams["font.size"] = 12   #字体大小
+mpl.rcParams["axes.linewidth"] = 1   #轴线边框粗细（默认的太粗了）
+
+f = nc.Dataset('/data2/jjxiong/PALM/palm/current_version/JOBS/chem_wuhan1_1hour/OUTPUT/chem_wuhan1_1hour_3d.000.nc')
+
+x = f.variables["x"][:]
+xu = f.variables["xu"][:]
+y = f.variables["y"][:]
+yv = f.variables["yv"][:]
+time = f.variables["time"][:]
+zu_3d = f.variables["zu_3d"][:]
+kc_NO2 = f.variables["kc_NO2"][:][0,1,:,:]
+kc_O3 = f.variables["kc_O3"][:][0,1,:,:]
+kc_NO = f.variables["kc_NO"][:][0,1,:,:]
+kc_PM10 = f.variables["kc_PM10"][:][0,1,:,:]
+
+print("time:",time)
+print("Z:",zu_3d)
+print(kc_NO2.shape)
+print('NO2 unique:'np.unique(kc_NO2))

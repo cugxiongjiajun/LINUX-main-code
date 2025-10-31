@@ -1,0 +1,29 @@
+# ------------------------------------
+
+# @ project     :Resample_GEOS-Chem
+# @ Author      :JJXiong
+# @ EndTime     :2025/9/29
+# @ Email       :2361657963@qq.com
+
+# ------------------------------------
+
+import netCDF4 as nc
+import numpy as np
+from datetime import datetime
+import matplotlib.pyplot as plt
+import Resample_GC
+
+# ------------------------------------
+
+input_path = '/data2/jjxiong/GC/xiaodong-2019/'
+CALIOP_PATH = '/data2/jjxiong/CAL_L2_AP_4.51_70_150_0_60_resample/'
+year = 2019
+t = 'N'
+
+lon,lat,ec_cal = Resample_GC.read_CALIOP_data(CALIOP_PATH,year,1,1,t)
+
+print(lon.shape,ec_cal.shape)
+
+
+
+

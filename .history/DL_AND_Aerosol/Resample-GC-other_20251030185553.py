@@ -1,0 +1,49 @@
+# ------------------------------------
+
+# @ project     :Resample_MERRA2
+# @ Author      :JJXiong
+# @ EndTime     :2025/10/30
+# @ Email       :2361657963@qq.com
+
+# ------------------------------------
+
+import netCDF4 as nc
+import numpy as np
+from datetime import datetime
+import matplotlib.pyplot as plt
+import glob
+from scipy.spatial import cKDTree
+import itertools
+
+# ------------------------------------
+
+def get_v_grid():
+    with open("/home/jjxiong/code/GEOS-Chem/mainlevel47.txt","r",encoding="gbk") as f:
+        data=f.readlines()
+    edg=data[::2]
+    cen=data[1::2]
+    EDG=[]
+    CEN=[]
+    for i in edg:
+        i=i[35:41]
+        EDG.append(float(i))
+    for i in cen:
+        i=i[35:41]
+        CEN.append(float(i))
+    return np.array(EDG[::-1]),np.array(CEN[::-1])
+
+
+def get_GC_var_day(PATH,year,mon,day,lat_range = (0, 60), lon_range= (70, 150)):
+    d = datetime.strptime("%s%s%s"%(year,mon,day), "%Y%m%d").date()
+    b = str(d)
+    c = b.split('-')
+
+    var_mapping = {
+        "AerosolMass": ['AerMassTSOA', 'AerMassSOAIE', 'AerMassSOAGX', 'AerMassSO4', 'AerMassSAL', 'AerMassPOA', 'AerMassOPOA', 'AerMassNIT', 'AerMassNH4', 'AerMassLVOCOA', 'AerMassINDIOL', 'AerMassHMS', 'AerMassBC', 'AerMassASOA'],
+        "Aerosols": ,
+        "SpeciesConc": ['SpeciesConc_RCOOH', 'SpeciesConc_O2', 'SpeciesConc_N2', 'SpeciesConc_H2', 'SpeciesConc_O', 'SpeciesConc_HO2', 'SpeciesConc_OH', 'SpeciesConc_O1D', 'SpeciesConc_MO2', 'SpeciesConc_MCO3', 'SpeciesConc_B3O2', 'SpeciesConc_R4O2', 'SpeciesConc_R4N1', 'SpeciesConc_RCO3', 'SpeciesConc_KO2', 'SpeciesConc_ATO2', 'SpeciesConc_MACRNO2', 'SpeciesConc_IHOO4', 'SpeciesConc_IHOO1', 'SpeciesConc_INO2D', 'SpeciesConc_INO2B', 'SpeciesConc_OTHRO2', 'SpeciesConc_PIO2', 'SpeciesConc_A3O2', 'SpeciesConc_CH2OO', 'SpeciesConc_IDHNBOO', 'SpeciesConc_IEPOXAOO', 'SpeciesConc_IEPOXBOO', 'SpeciesConc_LIMO2', 'SpeciesConc_IHPNBOO', 'SpeciesConc_ETO2', 'SpeciesConc_OLND', 'SpeciesConc_OLNN', 'SpeciesConc_PO2', 'SpeciesConc_MACR1OO', 'SpeciesConc_MCROHOO', 'SpeciesConc_MVKOHOO', 'SpeciesConc_PRN1', 'SpeciesConc_CH3CHOO', 'SpeciesConc_ICHOO', 'SpeciesConc_BENZO2', 'SpeciesConc_IHPNDOO', 'SpeciesConc_IHPOO3', 'SpeciesConc_IHPOO2', 'SpeciesConc_IHPOO1', 'SpeciesConc_AROMRO2', 'SpeciesConc_BZCO3', 'SpeciesConc_ETOO', 'SpeciesConc_H', 'SpeciesConc_IDHNDOO1', 'SpeciesConc_IDHNDOO2', 'SpeciesConc_ISOPNOO1', 'SpeciesConc_BENZO', 'SpeciesConc_ROH', 'SpeciesConc_ISOPNOO2', 'SpeciesConc_ICNOO', 'SpeciesConc_IDNOO', 'SpeciesConc_C4HVP2', 'SpeciesConc_C4HVP1', 'SpeciesConc_INA', 'SpeciesConc_HPALD1OO', 'SpeciesConc_HPALD2OO', 'SpeciesConc_ETO', 'SpeciesConc_N', 'SpeciesConc_PH2O2', 'SpeciesConc_LCH4', 'SpeciesConc_PSO4', 'SpeciesConc_LCO', 'SpeciesConc_PCO', 'SpeciesConc_LOx', 'SpeciesConc_POx', 'SpeciesConc_XRO2', 'SpeciesConc_LXRO2N', 'SpeciesConc_LXRO2H', 'SpeciesConc_TRO2', 'SpeciesConc_LTRO2N', 'SpeciesConc_LTRO2H', 'SpeciesConc_NAP', 'SpeciesConc_NRO2', 'SpeciesConc_LNRO2N', 'SpeciesConc_LNRO2H', 'SpeciesConc_LISOPNO3', 'SpeciesConc_LISOPOH', 'SpeciesConc_BRO2', 'SpeciesConc_LBRO2N', 'SpeciesConc_LBRO2H', 'SpeciesConc_CO2', 'SpeciesConc_XYLE', 'SpeciesConc_TOLU', 'SpeciesConc_SOAS', 'SpeciesConc_SOAP', 'SpeciesConc_SOAIE', 'SpeciesConc_SOAGX', 'SpeciesConc_SO4s', 'SpeciesConc_SO4', 'SpeciesConc_SO2', 'SpeciesConc_SALCCL', 'SpeciesConc_SALCAL', 'SpeciesConc_SALC', 'SpeciesConc_SALACL', 'SpeciesConc_SALAAL', 'SpeciesConc_SALA', 'SpeciesConc_RP', 'SpeciesConc_RIPD', 'SpeciesConc_RIPC', 'SpeciesConc_RIPB', 'SpeciesConc_RIPA', 'SpeciesConc_RCHO', 'SpeciesConc_RB3P', 'SpeciesConc_RA3P', 'SpeciesConc_R4P', 'SpeciesConc_R4N2', 'SpeciesConc_PYAC', 'SpeciesConc_PRPN', 'SpeciesConc_PRPE', 'SpeciesConc_PROPNN', 'SpeciesConc_PPN', 'SpeciesConc_PP', 'SpeciesConc_PIP', 'SpeciesConc_PHEN', 'SpeciesConc_pFe', 'SpeciesConc_PAN', 'SpeciesConc_OIO', 'SpeciesConc_OCS', 'SpeciesConc_OCPO', 'SpeciesConc_OCPI', 'SpeciesConc_OClO', 'SpeciesConc_O3', 'SpeciesConc_NPRNO3', 'SpeciesConc_NPHEN', 'SpeciesConc_NO3', 'SpeciesConc_NO2', 'SpeciesConc_NO', 'SpeciesConc_NITs', 'SpeciesConc_NIT', 'SpeciesConc_NH4', 'SpeciesConc_NH3', 'SpeciesConc_N2O5', 'SpeciesConc_N2O', 'SpeciesConc_MVKPC', 'SpeciesConc_MVKN', 'SpeciesConc_MVKHP', 'SpeciesConc_MVKHCB', 'SpeciesConc_MVKHC', 'SpeciesConc_MVKDH', 'SpeciesConc_MVK', 'SpeciesConc_MTPO', 'SpeciesConc_MTPA', 'SpeciesConc_MSA', 'SpeciesConc_MPN', 'SpeciesConc_MPAN', 'SpeciesConc_MP', 'SpeciesConc_MONITU', 'SpeciesConc_MONITS', 'SpeciesConc_MONITA', 'SpeciesConc_MOH', 'SpeciesConc_MGLY', 'SpeciesConc_MENO3', 'SpeciesConc_MEK', 'SpeciesConc_MCT', 'SpeciesConc_MCRHP', 'SpeciesConc_MCRHNB', 'SpeciesConc_MCRHN', 'SpeciesConc_MCRENOL', 'SpeciesConc_MCRDH', 'SpeciesConc_MAP', 'SpeciesConc_MACR1OOH', 'SpeciesConc_MACR', 'SpeciesConc_LVOCOA', 'SpeciesConc_LVOC', 'SpeciesConc_LIMO', 'SpeciesConc_ITHN', 'SpeciesConc_ITCN', 'SpeciesConc_ISOP', 'SpeciesConc_ISALC', 'SpeciesConc_ISALA', 'SpeciesConc_IPRNO3', 'SpeciesConc_IONO2', 'SpeciesConc_IONO', 'SpeciesConc_IONITA', 'SpeciesConc_IO', 'SpeciesConc_INPD', 'SpeciesConc_INPB', 'SpeciesConc_INO', 'SpeciesConc_INDIOL', 'SpeciesConc_IHN4', 'SpeciesConc_IHN3', 'SpeciesConc_IHN2', 'SpeciesConc_IHN1', 'SpeciesConc_IEPOXD', 'SpeciesConc_IEPOXB', 'SpeciesConc_IEPOXA', 'SpeciesConc_IDN', 'SpeciesConc_IDHPE', 'SpeciesConc_IDHDP', 'SpeciesConc_IDCHP', 'SpeciesConc_IDC', 'SpeciesConc_ICPDH', 'SpeciesConc_ICN', 'SpeciesConc_ICl', 'SpeciesConc_ICHE', 'SpeciesConc_IBr', 'SpeciesConc_I2O4', 'SpeciesConc_I2O3', 'SpeciesConc_I2O2', 'SpeciesConc_I2', 'SpeciesConc_I', 'SpeciesConc_HPETHNL', 'SpeciesConc_HPALD4', 'SpeciesConc_HPALD3', 'SpeciesConc_HPALD2', 'SpeciesConc_HPALD1', 'SpeciesConc_HONIT', 'SpeciesConc_HOI', 'SpeciesConc_HOCl', 'SpeciesConc_HOBr', 'SpeciesConc_HNO4', 'SpeciesConc_HNO3', 'SpeciesConc_HNO2', 'SpeciesConc_HMS', 'SpeciesConc_HMML', 'SpeciesConc_HMHP', 'SpeciesConc_HI', 'SpeciesConc_HCOOH', 'SpeciesConc_HCl', 'SpeciesConc_HCFC22', 'SpeciesConc_HCFC142b', 'SpeciesConc_HCFC141b', 'SpeciesConc_HCFC123', 'SpeciesConc_HC5A', 'SpeciesConc_HBr', 'SpeciesConc_HAC', 'SpeciesConc_H2O2', 'SpeciesConc_H2O', 'SpeciesConc_H2402', 'SpeciesConc_H1301', 'SpeciesConc_H1211', 'SpeciesConc_GLYX', 'SpeciesConc_GLYC', 'SpeciesConc_ETP', 'SpeciesConc_ETNO3', 'SpeciesConc_ETHP', 'SpeciesConc_ETHN', 'SpeciesConc_ETHLN', 'SpeciesConc_EOH', 'SpeciesConc_DST4', 'SpeciesConc_DST3', 'SpeciesConc_DST2', 'SpeciesConc_DST1', 'SpeciesConc_DMS', 'SpeciesConc_CSL', 'SpeciesConc_CO', 'SpeciesConc_CLOCK', 'SpeciesConc_ClOO', 'SpeciesConc_ClO', 'SpeciesConc_ClNO3', 'SpeciesConc_ClNO2', 'SpeciesConc_Cl2O2', 'SpeciesConc_Cl2', 'SpeciesConc_Cl', 'SpeciesConc_CHCl3', 'SpeciesConc_CHBr3', 'SpeciesConc_CH4', 'SpeciesConc_CH3I', 'SpeciesConc_CH3Cl', 'SpeciesConc_CH3CCl3', 'SpeciesConc_CH3Br', 'SpeciesConc_CH2O', 'SpeciesConc_CH2ICl', 'SpeciesConc_CH2IBr', 'SpeciesConc_CH2I2', 'SpeciesConc_CH2Cl2', 'SpeciesConc_CH2Br2', 'SpeciesConc_CFC12', 'SpeciesConc_CFC115', 'SpeciesConc_CFC114', 'SpeciesConc_CFC113', 'SpeciesConc_CFC11', 'SpeciesConc_CCl4', 'SpeciesConc_C3H8', 'SpeciesConc_C2H6', 'SpeciesConc_C2H4', 'SpeciesConc_C2H2', 'SpeciesConc_BZPAN', 'SpeciesConc_BZCO3H', 'SpeciesConc_BrSALC', 'SpeciesConc_BrSALA', 'SpeciesConc_BrO', 'SpeciesConc_BrNO3', 'SpeciesConc_BrNO2', 'SpeciesConc_BrCl', 'SpeciesConc_Br2', 'SpeciesConc_Br', 'SpeciesConc_BENZP', 'SpeciesConc_BENZ', 'SpeciesConc_BCPO', 'SpeciesConc_BCPI', 'SpeciesConc_BALD', 'SpeciesConc_ATOOH', 'SpeciesConc_AROMP5', 'SpeciesConc_AROMP4', 'SpeciesConc_AONITA', 'SpeciesConc_ALK4', 'SpeciesConc_ALD2', 'SpeciesConc_AERI', 'SpeciesConc_ACTA', 'SpeciesConc_ACET'],
+        "StateMet": 
+    }
+
+    for kind in ['AerosolMass','Aerosols','SpeciesConc','StateMet']
+    f = nc.Dataset(PATH + f'')

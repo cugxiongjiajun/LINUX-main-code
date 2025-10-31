@@ -1,0 +1,36 @@
+# ------------------------------------
+
+# @ project  :calipso_L2_AP_4.51_season
+# @ Author   :JJXiong
+# @ Time     :2025/6/3
+# @ Email    :2361657963@qq.com
+
+# ------------------------------------
+
+import netCDF4 as nc
+import glob
+import numpy as np 
+from datetime import datetime
+import pandas as pd
+import matplotlib.pyplot as plt
+from pyhdf.SD import SD
+from scipy.integrate import simpson
+import CAL_L2_AP as CAL
+
+# ------------------------------------
+year = 2017
+mon = 7
+valid_profiles = 0
+for day in range(1,32):
+    lon,lat,time,EC,ECU,EQF,AVD,CAD,CF,surface_altitude,T,IGBP=CAL.read_calipso_l2_day(year,mon,day,'D')
+    for x in range(len(lon)):
+        if IGBP[x] == 17:
+            continue
+        if not (114 <= lon[x] <= 119) or not (36 <= lat[x] <= 41):
+            continue
+        for y in range(190,EC.shape[1]):
+            if CF[x,y]>28:
+                continue
+            if ECU[x,y]==99.9:
+                continue
+        valid_profiles += 1

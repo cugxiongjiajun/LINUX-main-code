@@ -1,0 +1,91 @@
+# ------------------------------------
+
+# @ project     :Resample_MERRA2
+# @ Author      :JJXiong
+# @ EndTime     :2025/10/11
+# @ Email       :2361657963@qq.com
+
+# ------------------------------------
+
+import netCDF4 as nc
+import numpy as np
+from datetime import datetime
+import Resample_GC
+
+# ------------------------------------
+
+def read_CALIOP_data(CALIOP_PATH,year,mon,day):
+    time = f"{year}-{mon}-{day}"
+    date = datetime.strptime(time, "%Y-%m-%d").date()
+    b = str(date)
+    c = b.split('-')
+    f = nc.Dataset(CALIOP_PATH + f'resample-caliop-{c[0]}{c[1]}{c[2]}.nc', 'r')
+    ec_cal = f['EC'][:][:,:,:,1:24]#(时间、经度、维度、高度)
+    lon = f['lon'][:]
+    lat = f['lat'][:]
+    al = f['al'][1:24]
+
+    return lon,lat,ec_cal,al
+
+def sync_nan_positions(ec_cal, ec_gc, inplace=False):
+    
+    ec_gc_processed = np.where(np.isnan(ec_cal), np.nan, ec_gc)
+    
+    return ec_gc_processed
+
+def save_nan_data_CAL_and_GC(input_path,CALIOP_pATH,outpath,year,mon,day):
+    time = f"{year}-{mon}-{day}"
+    date = datetime.strptime(time, "%Y-%m-%d").date()
+    b = str(date)
+    c = b.split('-')
+    ec_gc = Resample_GC.read_GC_data(input_path,year,mon,day)[:,1:24,:,:]
+    ec_gc = ec_gc.transpose(0, 3, 2, 1)
+    lon, lat, ec_cal, al = read_CALIOP_data(CALIOP_PATH,year,mon,day)
+    ec_gc_nan = sync_nan_positions(ec_cal,ec_gc)
+    residual_gc_cal = ec_gc_nan - ec_cal
+
+    newfile = nc.Dataset(outpath + f'TF-GC-inputdata-{c[0]}{c[1]}{c[2]}' + '.nc', 'w', format='NETCDF4')
+    newfile.title = f'GC-CAL_{c[0]}{c[1]}{c[2]}'
+    newfile.Contact = '2361657963@qq.com'
+    newfile.History = datetime.now().strftime("%Y-%m-%d %H:%M:%S")
+    newfile.createDimension('lon', lon.shape[0])
+    newfile.createDimension('lat', lon.shape[1])
+    newfile.createDimension('altitude', al.shape[0])
+
+    lon_var = newfile.createVariable('lon', 'f4', ('lon','lat'))
+    lat_var = newfile.createVariable('lat', 'f4', ('lon','lat'))
+    EC_cal = newfile.createVariable('EC_cal', 'f4', ('time','lon','lat','altitude'))
+    EC_gc = newfile.createVariable('EC_gc', 'f4', ('time','lon','lat','altitude'))
+    EC_residual = newfile.createVariable('EC_residual', 'f4', ('time','lon','lat','altitude'))
+    al_var = newfile.createVariable('al', 'f4', ("altitude",))
+
+    lon_var.units = '°'
+    lat_var.units = '°'
+    EC_cal.units = 'km-1'
+    EC_gc.units = 'km-1'
+    EC_residual.units = 'km-1'
+    al_var.units = 'km'
+
+    lon_var.long_name = "Longitude"
+    lat_var.long_name = "Latitude"
+    EC_cal.long_name = 'Extinction Coefficient (CALIOP)'
+    EC_gc.long_name = 'Extinction Coefficient (GEOS-Chem)'
+    EC_residual.long_name = 'Extinction Coefficient (GC - CAL)'
+    al_var.long_name = "Altitude"
+
+
+
+if __name__=="__main__":
+    input_path = '/data2/jjxiong/GC/jjxiong-resample-v/'
+    CALIOP_PATH = '/data2/jjxiong/CAL_L2_AP_4.51_70_150_0_60_resample/'
+    year = 2019
+    mon = 1
+    day = 1
+
+    
+   
+    
+
+    
+
+    

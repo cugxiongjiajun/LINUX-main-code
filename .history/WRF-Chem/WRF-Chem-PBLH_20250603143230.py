@@ -1,0 +1,126 @@
+# ------------------------------------
+
+# @ project     :WRF-Chem-PBLH
+# @ Author      :JJXiong
+# @ EndTime     :2024/6/7
+# @ Email       :2361657963@qq.com
+
+# ------------------------------------
+
+import netCDF4 as nc
+import numpy as np
+from datetime import datetime
+import matplotlib.pyplot as plt
+from wrf import getvar,to_np,ALL_TIMES
+
+# ------------------------------------
+
+def read_PBL_day(inputpath,year,mon,day):
+    time = f"{year}-{mon}-{day}"
+    date = datetime.strptime(time, "%Y-%m-%d").date()
+    b = str(date)
+    c = b.split('-')
+    filename=(f"wrfout_d02_{c[0]}-{c[1]}-{c[2]}_12:00:00")
+    data = nc.Dataset(inputpath + filename, "r")
+    pblh = to_np(getvar(data,"PBLH",timeidx=ALL_TIMES, method="cat"))#[13:24,:,:]
+    swdown = to_np(getvar(data,"SWDOWN",timeidx=ALL_TIMES, method="cat"))#[13:24,:,:]
+    hfx = to_np(getvar(data,"HFX",timeidx=ALL_TIMES, method="cat"))#[13:24,:,:]
+    hgt = to_np(getvar(data,"HGT",timeidx=ALL_TIMES, method="cat"))
+    t2 = to_np(getvar(data,"T2",timeidx=ALL_TIMES, method="cat")) - 273.15
+    dry_de_v = to_np(getvar(data,"DRYDEPVEL",timeidx=ALL_TIMES, method="cat"))
+    pblh = np.array(np.nanmean(pblh,axis=0))
+    swdown = np.array(np.nanmean(swdown,axis=0))
+    hfx = np.array(np.nanmean(hfx,axis=0))
+    hgt = np.array(np.nanmean(hgt,axis=0))
+    t2 = np.array(np.nanmean(t2,axis=0))
+    dry_de_v = np.array(np.nanmean(dry_de_v,axis=0))
+
+    return pblh,hgt,t2,dry_de_v,swdown,hfx
+
+def read_PBL_mon(inputpath,year,mon):
+    d = datetime.strptime("%s%s"%(year,mon), "%Y%m").date()
+    b = str(d)
+    c = b.split('-')
+    PBLH_mon = []
+    HGT_mon = []
+    T2_mon = []
+    DRY_DE_V_mon = []
+    SWDOWN_mon = []
+    HFX_mon = []
+    for day in range(2,31):
+        PBLH_day,HGT_day,T2_day,DRY_DE_V_day,SWDOWN_day,HFX_day = read_PBL_day(inputpath,year,mon,day)
+        PBLH_day_mean = np.mean(PBLH_day)
+        HGT_day_mean = np.mean(HGT_day)
+        T2_day_mean = np.mean(T2_day)
+        DRY_DE_V_day_mean = np.mean(DRY_DE_V_day)
+        SWDOWN_day_mean = np.mean(SWDOWN_day)
+        HFX_day_mean = np.mean(HFX_day)
+
+        PBLH_mon.append(PBLH_day_mean)
+        HGT_mon.append(HGT_day_mean)
+        T2_mon.append(T2_day_mean)
+        DRY_DE_V_mon.append(DRY_DE_V_day_mean)
+        SWDOWN_mon.append(SWDOWN_day_mean)
+        HFX_mon.append(HFX_day_mean)
+        
+        
+        
+    PBLH_mon_mean = np.nanmean(PBLH_mon)
+    HGT_mon_mean = np.nanmean(HGT_mon)
+    T2_mon_mean = np.nanmean(T2_mon)
+    DRY_DE_V_mon = np.nanmean(DRY_DE_V_mon)
+    SWDOWN_mon_mean = np.nanmean(SWDOWN_mon)
+    HFX_mon_mean = np.nanmean(HFX_mon)
+
+    return PBLH_mon_mean,HGT_mon_mean,T2_mon_mean, DRY_DE_V_mon,SWDOWN_mon_mean,HFX_mon_mean
+
+def PBLH_TIME(inputpath,year,mon):
+    PBLH_TMP=[]
+    for day in range(2,31):
+        time = f"{year}-{mon}-{day}"
+        date = datetime.strptime(time, "%Y-%m-%d").date()
+        b = str(date)
+        c = b.split('-')
+        filename=(f"wrfout_d02_{c[0]}-{c[1]}-{c[2]}_12:00:00")
+        data = nc.Dataset(inputpath + filename, "r")
+        pblh = to_np(getvar(data,"PBLH",timeidx=ALL_TIMES, method="cat"))#[13:24,:,:]
+        pblh = np.array(np.nanmean(pblh,axis=(1,2)))
+        PBLH_TMP.append(pblh)
+    PBLH_2D = np.stack(PBLH_TMP)
+    PBLH_TIME_MON = np.mean(PBLH_2D, axis=0)
+    print(PBLH_TIME_MON.shape)
+    return PBLH_TIME_MON
+    
+def figure(PBLH1,PBLH2,PBLH3):
+    import numpy as np
+    import matplotlib.pyplot as plt
+    import matplotlib.dates as mdates
+    from datetime import datetime, timedelta
+
+    start_time = datetime(2017, 7, 1, 8)  # 任意日期，时间设为08:00
+    time_points = [start_time + timedelta(hours=i) for i in range(24)]
+
+
+
+
+
+if __name__=="__main__":
+    input_path = '/data3/jjxiong/WRF-Chem/WRF-3.9/run-38/'
+    year = 2017
+    mon = 7
+    #PBLH_mean,HGT_mean,T2_mean,DRY_DE_V_mean,SWDOWN_mean,HFX_mean = read_PBL_mon(input_path,year,mon)
+    
+    #print(PBLH_mean)
+    #print(SWDOWN_mean)
+    #print(HFX_mean)
+    #print(HGT_mean)
+    #print(T2_mean)
+    #print(DRY_DE_V_mean)
+    input_path1 = '/data3/jjxiong/WRF-Chem/WRF-3.9/run-33/'
+    PBLH_YSU = PBLH_TIME(input_path1,year,mon)
+    input_path1 = '/data3/jjxiong/WRF-Chem/WRF-3.9/run-36/'
+    PBLH_ACM2 = PBLH_TIME(input_path1,year,mon)
+    input_path1 = '/data3/jjxiong/WRF-Chem/WRF-3.9/run-38/'
+    PBLH_YSU = PBLH_TIME(input_path1,year,mon)
+
+    
