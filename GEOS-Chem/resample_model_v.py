@@ -11,7 +11,7 @@ import matplotlib.pyplot as plt
 from datetime import datetime
 
 def get_v_grid():
-    with open("mainlevel47.txt","r",encoding="gbk") as f:
+    with open("/home/jjxiong/code/GEOS-Chem/mainlevel47.txt","r",encoding="gbk") as f:
         data=f.readlines()
     edg=data[::2]
     cen=data[1::2]
@@ -90,9 +90,9 @@ def resample_geoschem(year,mon,day,path):
 def save_model(filename, new_aod,newc,new_e):
     import netCDF4 as nc
     newfile = nc.Dataset(filename, 'w', format='NETCDF4')
-    lon =np.array(Dataset("/data/xiaodong/Geos-Chem-RunDir/2019_fullchem_merra2_225_47/OutputDir/GEOSChem.Aerosols.20190101_0000z.nc4", "r")[
+    lon =np.array(Dataset("/data2/xiaodong/data_xiaodong/xiaodong/Geos-Chem-RunDir/2019_fullchem_merra2_225_47/OutputDir/GEOSChem.Aerosols.20190101_0000z.nc4", "r")[
               "lon"][:])
-    lat =np.array(Dataset("/data/xiaodong/Geos-Chem-RunDir/2019_fullchem_merra2_225_47/OutputDir/GEOSChem.Aerosols.20190101_0000z.nc4", "r")[
+    lat =np.array(Dataset("/data2/xiaodong/data_xiaodong/xiaodong/Geos-Chem-RunDir/2019_fullchem_merra2_225_47/OutputDir/GEOSChem.Aerosols.20190101_0000z.nc4", "r")[
               "lat"][:])
     lon_shape=len(lon)
     lat_shape = len(lat)
@@ -116,6 +116,22 @@ if __name__=="__main__":
     # a,b=get_mod_day_altitude(2019,9,1,"E:\\2019_fullchem_225_merra2_Fmix\\")
     # path = "E:\\2019_fullchem_225_merra2_Fmix\\"
     # read_Geoschem(2019, 1, 1)
-    for day in range(1,32):
-        resample_geoschem(2019,7,day,"/data/xiaodong/Geos-Chem-RunDir/2019_fullchem_merra2_225_47/OutputDir/")
+    year = 2019
+    for mon in range(1,13):
+        if mon in [1, 3, 5, 7, 8, 10,12]:
+            daynum = 31
+        elif mon in [4, 6, 9, 11]:
+            daynum = 30
+        else:
+            if (year % 4 == 0 & year % 100 != 0) | (year % 400 == 0):
+                daynum = 29
+            else:
+                daynum = 28
+        for day in range(1,daynum+1):
+             try:
+                resample_geoschem(year,mon,day,"/data2/xiaodong/data_xiaodong/xiaodong/Geos-Chem-RunDir/2019_fullchem_merra2_225_47/OutputDir/")
+             except:
+                 continue
 
+    
+        

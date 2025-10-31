@@ -1,0 +1,566 @@
+2025-06-03 22:46:22,549 - CALIOP_Processor - INFO - 
+############################################################
+2025-06-03 22:46:22,549 - CALIOP_Processor - INFO - STARTING PROCESSING FOR YEAR 2007
+2025-06-03 22:46:22,549 - CALIOP_Processor - INFO - ############################################################
+2025-06-03 22:46:22,568 - CALIOP_Processor - INFO - 
+================================================================================
+2025-06-03 22:46:22,568 - CALIOP_Processor - INFO - Processing 2007-01-01
+2025-06-03 22:46:22,568 - CALIOP_Processor - INFO - ================================================================================
+2025-06-03 22:46:22,568 - CALIOP_Processor - INFO - Searching for files with pattern: /data2/jjxiong/CAL_L2_AP_4.51_110_120_35_45/CAL_LID_L2_05kmAPro-Standard-V4-51.2007-01-01*D_Subset.hdf
+2025-06-03 22:46:22,575 - CALIOP_Processor - INFO - Found 1 files for 2007-01-01 type D
+2025-06-03 22:46:22,575 - CALIOP_Processor - INFO - Processing file: /data2/jjxiong/CAL_L2_AP_4.51_110_120_35_45/CAL_LID_L2_05kmAPro-Standard-V4-51.2007-01-01T04-27-00ZD_Subset.hdf
+2025-06-03 22:46:22,579 - CALIOP_Processor - INFO - Total profiles: 10, In region: 0
+2025-06-03 22:46:22,590 - CALIOP_Processor - ERROR - Error processing /data2/jjxiong/CAL_L2_AP_4.51_110_120_35_45/CAL_LID_L2_05kmAPro-Standard-V4-51.2007-01-01T04-27-00ZD_Subset.hdf: select: non-existent dataset
+2025-06-03 22:46:22,590 - CALIOP_Processor - INFO - Valid profiles for 2007-01-01 D: 0, Valid points: 0
+2025-06-03 22:46:22,590 - CALIOP_Processor - INFO - Searching for files with pattern: /data2/jjxiong/CAL_L2_AP_4.51_110_120_35_45/CAL_LID_L2_05kmAPro-Standard-V4-51.2007-01-01*N_Subset.hdf
+2025-06-03 22:46:22,596 - CALIOP_Processor - INFO - Found 1 files for 2007-01-01 type N
+2025-06-03 22:46:22,596 - CALIOP_Processor - INFO - Processing file: /data2/jjxiong/CAL_L2_AP_4.51_110_120_35_45/CAL_LID_L2_05kmAPro-Standard-V4-51.2007-01-01T18-30-37ZN_Subset.hdf
+2025-06-03 22:46:22,600 - CALIOP_Processor - INFO - Total profiles: 171, In region: 0
+2025-06-03 22:46:22,650 - CALIOP_Processor - ERROR - Error processing /data2/jjxiong/CAL_L2_AP_4.51_110_120_35_45/CAL_LID_L2_05kmAPro-Standard-V4-51.2007-01-01T18-30-37ZN_Subset.hdf: select: non-existent dataset
+2025-06-03 22:46:22,650 - CALIOP_Processor - INFO - Valid profiles for 2007-01-01 N: 0, Valid points: 0
+2025-06-03 22:46:22,655 - CALIOP_Processor - INFO - Day results: Total=10, InRegion=0, Valid=0
+2025-06-03 22:46:22,655 - CALIOP_Processor - INFO - Night results: Total=171, InRegion=0, Valid=0
+2025-06-03 22:46:22,655 - CALIOP_Processor - INFO - 
+================================================================================
+2025-06-03 22:46:22,655 - CALIOP_Processor - INFO - Processing 2007-01-02
+2025-06-03 22:46:22,655 - CALIOP_Processor - INFO - ================================================================================
+2025-06-03 22:46:22,655 - CALIOP_Processor - INFO - Searching for files with pattern: /data2/jjxiong/CAL_L2_AP_4.51_110_120_35_45/CAL_LID_L2_05kmAPro-Standard-V4-51.2007-01-02*D_Subset.hdf
+2025-06-03 22:46:22,661 - CALIOP_Processor - INFO - Found 1 files for 2007-01-02 type D
+2025-06-03 22:46:22,661 - CALIOP_Processor - INFO - Processing file: /data2/jjxiong/CAL_L2_AP_4.51_110_120_35_45/CAL_LID_L2_05kmAPro-Standard-V4-51.2007-01-02T05-10-13ZD_Subset.hdf
+2025-06-03 22:46:22,665 - CALIOP_Processor - INFO - Total profiles: 162, In region: 0
+2025-06-03 22:46:22,712 - CALIOP_Processor - ERROR - Error processing /data2/jjxiong/CAL_L2_AP_4.51_110_120_35_45/CAL_LID_L2_05kmAPro-Standard-V4-51.2007-01-02T05-10-13ZD_Subset.hdf: select: non-existent dataset
+2025-06-03 22:46:22,712 - CALIOP_Processor - INFO - Valid profiles for 2007-01-02 D: 0, Valid points: 0
+2025-06-03 22:46:22,712 - CALIOP_Processor - INFO - Searching for files with pattern: /data2/jjxiong/CAL_L2_AP_4.51_110_120_35_45/CAL_LID_L2_05kmAPro-Standard-V4-51.2007-01-02*N_Subset.hdf
+2025-06-03 22:46:22,718 - CALIOP_Processor - WARNING - No files found for 2007-01-02 and type N
+2025-06-03 22:46:22,729 - CALIOP_Processor - INFO - Day results: Total=162, InRegion=0, Valid=0
+2025-06-03 22:46:22,729 - CALIOP_Processor - INFO - Night results: Total=0, InRegion=0, Valid=0
+2025-06-03 22:46:22,729 - CALIOP_Processor - INFO - 
+================================================================================
+2025-06-03 22:46:22,729 - CALIOP_Processor - INFO - Processing 2007-01-03
+2025-06-03 22:46:22,729 - CALIOP_Processor - INFO - ================================================================================
+2025-06-03 22:46:22,729 - CALIOP_Processor - INFO - Searching for files with pattern: /data2/jjxiong/CAL_L2_AP_4.51_110_120_35_45/CAL_LID_L2_05kmAPro-Standard-V4-51.2007-01-03*D_Subset.hdf
+2025-06-03 22:46:22,735 - CALIOP_Processor - WARNING - No files found for 2007-01-03 and type D
+2025-06-03 22:46:22,740 - CALIOP_Processor - INFO - Searching for files with pattern: /data2/jjxiong/CAL_L2_AP_4.51_110_120_35_45/CAL_LID_L2_05kmAPro-Standard-V4-51.2007-01-03*N_Subset.hdf
+2025-06-03 22:46:22,746 - CALIOP_Processor - INFO - Found 1 files for 2007-01-03 type N
+2025-06-03 22:46:22,746 - CALIOP_Processor - INFO - Processing file: /data2/jjxiong/CAL_L2_AP_4.51_110_120_35_45/CAL_LID_L2_05kmAPro-Standard-V4-51.2007-01-03T18-18-18ZN_Subset.hdf
+2025-06-03 22:46:22,751 - CALIOP_Processor - INFO - Total profiles: 225, In region: 15
+2025-06-03 22:46:22,813 - CALIOP_Processor - ERROR - Error processing /data2/jjxiong/CAL_L2_AP_4.51_110_120_35_45/CAL_LID_L2_05kmAPro-Standard-V4-51.2007-01-03T18-18-18ZN_Subset.hdf: select: non-existent dataset
+2025-06-03 22:46:22,813 - CALIOP_Processor - INFO - Valid profiles for 2007-01-03 N: 0, Valid points: 0
+2025-06-03 22:46:22,840 - CALIOP_Processor - INFO - Day results: Total=0, InRegion=0, Valid=0
+2025-06-03 22:46:22,840 - CALIOP_Processor - INFO - Night results: Total=225, InRegion=15, Valid=0
+2025-06-03 22:46:22,840 - CALIOP_Processor - INFO - 
+================================================================================
+2025-06-03 22:46:22,840 - CALIOP_Processor - INFO - Processing 2007-01-04
+2025-06-03 22:46:22,840 - CALIOP_Processor - INFO - ================================================================================
+2025-06-03 22:46:22,840 - CALIOP_Processor - INFO - Searching for files with pattern: /data2/jjxiong/CAL_L2_AP_4.51_110_120_35_45/CAL_LID_L2_05kmAPro-Standard-V4-51.2007-01-04*D_Subset.hdf
+2025-06-03 22:46:22,846 - CALIOP_Processor - INFO - Found 1 files for 2007-01-04 type D
+2025-06-03 22:46:22,846 - CALIOP_Processor - INFO - Processing file: /data2/jjxiong/CAL_L2_AP_4.51_110_120_35_45/CAL_LID_L2_05kmAPro-Standard-V4-51.2007-01-04T04-57-54ZD_Subset.hdf
+2025-06-03 22:46:22,851 - CALIOP_Processor - INFO - Total profiles: 225, In region: 76
+2025-06-03 22:46:22,913 - CALIOP_Processor - ERROR - Error processing /data2/jjxiong/CAL_L2_AP_4.51_110_120_35_45/CAL_LID_L2_05kmAPro-Standard-V4-51.2007-01-04T04-57-54ZD_Subset.hdf: select: non-existent dataset
+2025-06-03 22:46:22,913 - CALIOP_Processor - INFO - Valid profiles for 2007-01-04 D: 0, Valid points: 0
+2025-06-03 22:46:22,913 - CALIOP_Processor - INFO - Searching for files with pattern: /data2/jjxiong/CAL_L2_AP_4.51_110_120_35_45/CAL_LID_L2_05kmAPro-Standard-V4-51.2007-01-04*N_Subset.hdf
+2025-06-03 22:46:22,919 - CALIOP_Processor - WARNING - No files found for 2007-01-04 and type N
+2025-06-03 22:46:22,950 - CALIOP_Processor - INFO - Day results: Total=225, InRegion=76, Valid=0
+2025-06-03 22:46:22,950 - CALIOP_Processor - INFO - Night results: Total=0, InRegion=0, Valid=0
+2025-06-03 22:46:22,950 - CALIOP_Processor - INFO - 
+================================================================================
+2025-06-03 22:46:22,951 - CALIOP_Processor - INFO - Processing 2007-01-05
+2025-06-03 22:46:22,951 - CALIOP_Processor - INFO - ================================================================================
+2025-06-03 22:46:22,951 - CALIOP_Processor - INFO - Searching for files with pattern: /data2/jjxiong/CAL_L2_AP_4.51_110_120_35_45/CAL_LID_L2_05kmAPro-Standard-V4-51.2007-01-05*D_Subset.hdf
+2025-06-03 22:46:22,956 - CALIOP_Processor - WARNING - No files found for 2007-01-05 and type D
+2025-06-03 22:46:22,962 - CALIOP_Processor - INFO - Searching for files with pattern: /data2/jjxiong/CAL_L2_AP_4.51_110_120_35_45/CAL_LID_L2_05kmAPro-Standard-V4-51.2007-01-05*N_Subset.hdf
+2025-06-03 22:46:22,967 - CALIOP_Processor - INFO - Found 1 files for 2007-01-05 type N
+2025-06-03 22:46:22,967 - CALIOP_Processor - INFO - Processing file: /data2/jjxiong/CAL_L2_AP_4.51_110_120_35_45/CAL_LID_L2_05kmAPro-Standard-V4-51.2007-01-05T18-05-59ZN_Subset.hdf
+2025-06-03 22:46:22,972 - CALIOP_Processor - INFO - Total profiles: 225, In region: 112
+2025-06-03 22:46:23,034 - CALIOP_Processor - ERROR - Error processing /data2/jjxiong/CAL_L2_AP_4.51_110_120_35_45/CAL_LID_L2_05kmAPro-Standard-V4-51.2007-01-05T18-05-59ZN_Subset.hdf: select: non-existent dataset
+2025-06-03 22:46:23,034 - CALIOP_Processor - INFO - Valid profiles for 2007-01-05 N: 0, Valid points: 0
+2025-06-03 22:46:23,056 - CALIOP_Processor - INFO - Day results: Total=0, InRegion=0, Valid=0
+2025-06-03 22:46:23,056 - CALIOP_Processor - INFO - Night results: Total=225, InRegion=112, Valid=0
+2025-06-03 22:46:23,057 - CALIOP_Processor - INFO - 
+================================================================================
+2025-06-03 22:46:23,057 - CALIOP_Processor - INFO - Processing 2007-01-06
+2025-06-03 22:46:23,057 - CALIOP_Processor - INFO - ================================================================================
+2025-06-03 22:46:23,057 - CALIOP_Processor - INFO - Searching for files with pattern: /data2/jjxiong/CAL_L2_AP_4.51_110_120_35_45/CAL_LID_L2_05kmAPro-Standard-V4-51.2007-01-06*D_Subset.hdf
+2025-06-03 22:46:23,062 - CALIOP_Processor - INFO - Found 1 files for 2007-01-06 type D
+2025-06-03 22:46:23,062 - CALIOP_Processor - INFO - Processing file: /data2/jjxiong/CAL_L2_AP_4.51_110_120_35_45/CAL_LID_L2_05kmAPro-Standard-V4-51.2007-01-06T04-45-36ZD_Subset.hdf
+2025-06-03 22:46:23,068 - CALIOP_Processor - INFO - Total profiles: 225, In region: 112
+2025-06-03 22:46:23,130 - CALIOP_Processor - ERROR - Error processing /data2/jjxiong/CAL_L2_AP_4.51_110_120_35_45/CAL_LID_L2_05kmAPro-Standard-V4-51.2007-01-06T04-45-36ZD_Subset.hdf: select: non-existent dataset
+2025-06-03 22:46:23,130 - CALIOP_Processor - INFO - Valid profiles for 2007-01-06 D: 0, Valid points: 0
+2025-06-03 22:46:23,131 - CALIOP_Processor - INFO - Searching for files with pattern: /data2/jjxiong/CAL_L2_AP_4.51_110_120_35_45/CAL_LID_L2_05kmAPro-Standard-V4-51.2007-01-06*N_Subset.hdf
+2025-06-03 22:46:23,137 - CALIOP_Processor - WARNING - No files found for 2007-01-06 and type N
+2025-06-03 22:46:23,151 - CALIOP_Processor - INFO - Day results: Total=225, InRegion=112, Valid=0
+2025-06-03 22:46:23,151 - CALIOP_Processor - INFO - Night results: Total=0, InRegion=0, Valid=0
+2025-06-03 22:46:23,151 - CALIOP_Processor - INFO - 
+================================================================================
+2025-06-03 22:46:23,151 - CALIOP_Processor - INFO - Processing 2007-01-07
+2025-06-03 22:46:23,151 - CALIOP_Processor - INFO - ================================================================================
+2025-06-03 22:46:23,152 - CALIOP_Processor - INFO - Searching for files with pattern: /data2/jjxiong/CAL_L2_AP_4.51_110_120_35_45/CAL_LID_L2_05kmAPro-Standard-V4-51.2007-01-07*D_Subset.hdf
+2025-06-03 22:46:23,157 - CALIOP_Processor - WARNING - No files found for 2007-01-07 and type D
+2025-06-03 22:46:23,162 - CALIOP_Processor - INFO - Searching for files with pattern: /data2/jjxiong/CAL_L2_AP_4.51_110_120_35_45/CAL_LID_L2_05kmAPro-Standard-V4-51.2007-01-07*N_Subset.hdf
+2025-06-03 22:46:23,168 - CALIOP_Processor - INFO - Found 1 files for 2007-01-07 type N
+2025-06-03 22:46:23,168 - CALIOP_Processor - INFO - Processing file: /data2/jjxiong/CAL_L2_AP_4.51_110_120_35_45/CAL_LID_L2_05kmAPro-Standard-V4-51.2007-01-07T17-53-40ZN_Subset.hdf
+2025-06-03 22:46:23,172 - CALIOP_Processor - INFO - Total profiles: 106, In region: 10
+2025-06-03 22:46:23,205 - CALIOP_Processor - ERROR - Error processing /data2/jjxiong/CAL_L2_AP_4.51_110_120_35_45/CAL_LID_L2_05kmAPro-Standard-V4-51.2007-01-07T17-53-40ZN_Subset.hdf: select: non-existent dataset
+2025-06-03 22:46:23,206 - CALIOP_Processor - INFO - Valid profiles for 2007-01-07 N: 0, Valid points: 0
+2025-06-03 22:46:23,236 - CALIOP_Processor - INFO - Day results: Total=0, InRegion=0, Valid=0
+2025-06-03 22:46:23,236 - CALIOP_Processor - INFO - Night results: Total=106, InRegion=10, Valid=0
+2025-06-03 22:46:23,236 - CALIOP_Processor - INFO - 
+================================================================================
+2025-06-03 22:46:23,236 - CALIOP_Processor - INFO - Processing 2007-01-08
+2025-06-03 22:46:23,236 - CALIOP_Processor - INFO - ================================================================================
+2025-06-03 22:46:23,236 - CALIOP_Processor - INFO - Searching for files with pattern: /data2/jjxiong/CAL_L2_AP_4.51_110_120_35_45/CAL_LID_L2_05kmAPro-Standard-V4-51.2007-01-08*D_Subset.hdf
+2025-06-03 22:46:23,242 - CALIOP_Processor - INFO - Found 1 files for 2007-01-08 type D
+2025-06-03 22:46:23,242 - CALIOP_Processor - INFO - Processing file: /data2/jjxiong/CAL_L2_AP_4.51_110_120_35_45/CAL_LID_L2_05kmAPro-Standard-V4-51.2007-01-08T04-33-22ZD_Subset.hdf
+2025-06-03 22:46:23,247 - CALIOP_Processor - INFO - Total profiles: 113, In region: 0
+2025-06-03 22:46:23,282 - CALIOP_Processor - ERROR - Error processing /data2/jjxiong/CAL_L2_AP_4.51_110_120_35_45/CAL_LID_L2_05kmAPro-Standard-V4-51.2007-01-08T04-33-22ZD_Subset.hdf: select: non-existent dataset
+2025-06-03 22:46:23,282 - CALIOP_Processor - INFO - Valid profiles for 2007-01-08 D: 0, Valid points: 0
+2025-06-03 22:46:23,283 - CALIOP_Processor - INFO - Searching for files with pattern: /data2/jjxiong/CAL_L2_AP_4.51_110_120_35_45/CAL_LID_L2_05kmAPro-Standard-V4-51.2007-01-08*N_Subset.hdf
+2025-06-03 22:46:23,288 - CALIOP_Processor - INFO - Found 1 files for 2007-01-08 type N
+2025-06-03 22:46:23,288 - CALIOP_Processor - INFO - Processing file: /data2/jjxiong/CAL_L2_AP_4.51_110_120_35_45/CAL_LID_L2_05kmAPro-Standard-V4-51.2007-01-08T18-36-59ZN_Subset.hdf
+2025-06-03 22:46:23,292 - CALIOP_Processor - INFO - Total profiles: 62, In region: 0
+2025-06-03 22:46:23,315 - CALIOP_Processor - ERROR - Error processing /data2/jjxiong/CAL_L2_AP_4.51_110_120_35_45/CAL_LID_L2_05kmAPro-Standard-V4-51.2007-01-08T18-36-59ZN_Subset.hdf: select: non-existent dataset
+2025-06-03 22:46:23,315 - CALIOP_Processor - INFO - Valid profiles for 2007-01-08 N: 0, Valid points: 0
+2025-06-03 22:46:23,342 - CALIOP_Processor - INFO - Day results: Total=113, InRegion=0, Valid=0
+2025-06-03 22:46:23,342 - CALIOP_Processor - INFO - Night results: Total=62, InRegion=0, Valid=0
+2025-06-03 22:46:23,342 - CALIOP_Processor - INFO - 
+================================================================================
+2025-06-03 22:46:23,342 - CALIOP_Processor - INFO - Processing 2007-01-09
+2025-06-03 22:46:23,342 - CALIOP_Processor - INFO - ================================================================================
+2025-06-03 22:46:23,342 - CALIOP_Processor - INFO - Searching for files with pattern: /data2/jjxiong/CAL_L2_AP_4.51_110_120_35_45/CAL_LID_L2_05kmAPro-Standard-V4-51.2007-01-09*D_Subset.hdf
+2025-06-03 22:46:23,348 - CALIOP_Processor - INFO - Found 1 files for 2007-01-09 type D
+2025-06-03 22:46:23,348 - CALIOP_Processor - INFO - Processing file: /data2/jjxiong/CAL_L2_AP_4.51_110_120_35_45/CAL_LID_L2_05kmAPro-Standard-V4-51.2007-01-09T05-16-40ZD_Subset.hdf
+2025-06-03 22:46:23,352 - CALIOP_Processor - INFO - Total profiles: 53, In region: 0
+2025-06-03 22:46:23,372 - CALIOP_Processor - ERROR - Error processing /data2/jjxiong/CAL_L2_AP_4.51_110_120_35_45/CAL_LID_L2_05kmAPro-Standard-V4-51.2007-01-09T05-16-40ZD_Subset.hdf: select: non-existent dataset
+2025-06-03 22:46:23,373 - CALIOP_Processor - INFO - Valid profiles for 2007-01-09 D: 0, Valid points: 0
+2025-06-03 22:46:23,373 - CALIOP_Processor - INFO - Searching for files with pattern: /data2/jjxiong/CAL_L2_AP_4.51_110_120_35_45/CAL_LID_L2_05kmAPro-Standard-V4-51.2007-01-09*N_Subset.hdf
+2025-06-03 22:46:23,379 - CALIOP_Processor - WARNING - No files found for 2007-01-09 and type N
+2025-06-03 22:46:23,434 - CALIOP_Processor - INFO - Day results: Total=53, InRegion=0, Valid=0
+2025-06-03 22:46:23,434 - CALIOP_Processor - INFO - Night results: Total=0, InRegion=0, Valid=0
+2025-06-03 22:46:23,434 - CALIOP_Processor - INFO - 
+================================================================================
+2025-06-03 22:46:23,434 - CALIOP_Processor - INFO - Processing 2007-01-10
+2025-06-03 22:46:23,434 - CALIOP_Processor - INFO - ================================================================================
+2025-06-03 22:46:23,434 - CALIOP_Processor - INFO - Searching for files with pattern: /data2/jjxiong/CAL_L2_AP_4.51_110_120_35_45/CAL_LID_L2_05kmAPro-Standard-V4-51.2007-01-10*D_Subset.hdf
+2025-06-03 22:46:23,440 - CALIOP_Processor - WARNING - No files found for 2007-01-10 and type D
+2025-06-03 22:46:23,445 - CALIOP_Processor - INFO - Searching for files with pattern: /data2/jjxiong/CAL_L2_AP_4.51_110_120_35_45/CAL_LID_L2_05kmAPro-Standard-V4-51.2007-01-10*N_Subset.hdf
+2025-06-03 22:46:23,451 - CALIOP_Processor - INFO - Found 1 files for 2007-01-10 type N
+2025-06-03 22:46:23,451 - CALIOP_Processor - INFO - Processing file: /data2/jjxiong/CAL_L2_AP_4.51_110_120_35_45/CAL_LID_L2_05kmAPro-Standard-V4-51.2007-01-10T18-24-40ZN_Subset.hdf
+2025-06-03 22:46:23,455 - CALIOP_Processor - INFO - Total profiles: 225, In region: 0
+2025-06-03 22:46:23,517 - CALIOP_Processor - ERROR - Error processing /data2/jjxiong/CAL_L2_AP_4.51_110_120_35_45/CAL_LID_L2_05kmAPro-Standard-V4-51.2007-01-10T18-24-40ZN_Subset.hdf: select: non-existent dataset
+2025-06-03 22:46:23,517 - CALIOP_Processor - INFO - Valid profiles for 2007-01-10 N: 0, Valid points: 0
+2025-06-03 22:46:23,531 - CALIOP_Processor - INFO - Day results: Total=0, InRegion=0, Valid=0
+2025-06-03 22:46:23,531 - CALIOP_Processor - INFO - Night results: Total=225, InRegion=0, Valid=0
+2025-06-03 22:46:23,531 - CALIOP_Processor - INFO - 
+================================================================================
+2025-06-03 22:46:23,531 - CALIOP_Processor - INFO - Processing 2007-01-11
+2025-06-03 22:46:23,531 - CALIOP_Processor - INFO - ================================================================================
+2025-06-03 22:46:23,531 - CALIOP_Processor - INFO - Searching for files with pattern: /data2/jjxiong/CAL_L2_AP_4.51_110_120_35_45/CAL_LID_L2_05kmAPro-Standard-V4-51.2007-01-11*D_Subset.hdf
+2025-06-03 22:46:23,537 - CALIOP_Processor - INFO - Found 1 files for 2007-01-11 type D
+2025-06-03 22:46:23,537 - CALIOP_Processor - INFO - Processing file: /data2/jjxiong/CAL_L2_AP_4.51_110_120_35_45/CAL_LID_L2_05kmAPro-Standard-V4-51.2007-01-11T05-04-21ZD_Subset.hdf
+2025-06-03 22:46:23,541 - CALIOP_Processor - INFO - Total profiles: 225, In region: 0
+2025-06-03 22:46:23,608 - CALIOP_Processor - ERROR - Error processing /data2/jjxiong/CAL_L2_AP_4.51_110_120_35_45/CAL_LID_L2_05kmAPro-Standard-V4-51.2007-01-11T05-04-21ZD_Subset.hdf: select: non-existent dataset
+2025-06-03 22:46:23,608 - CALIOP_Processor - INFO - Valid profiles for 2007-01-11 D: 0, Valid points: 0
+2025-06-03 22:46:23,608 - CALIOP_Processor - INFO - Searching for files with pattern: /data2/jjxiong/CAL_L2_AP_4.51_110_120_35_45/CAL_LID_L2_05kmAPro-Standard-V4-51.2007-01-11*N_Subset.hdf
+2025-06-03 22:46:23,614 - CALIOP_Processor - WARNING - No files found for 2007-01-11 and type N
+2025-06-03 22:46:23,623 - CALIOP_Processor - INFO - Day results: Total=225, InRegion=0, Valid=0
+2025-06-03 22:46:23,623 - CALIOP_Processor - INFO - Night results: Total=0, InRegion=0, Valid=0
+2025-06-03 22:46:23,623 - CALIOP_Processor - INFO - 
+================================================================================
+2025-06-03 22:46:23,623 - CALIOP_Processor - INFO - Processing 2007-01-12
+2025-06-03 22:46:23,623 - CALIOP_Processor - INFO - ================================================================================
+2025-06-03 22:46:23,623 - CALIOP_Processor - INFO - Searching for files with pattern: /data2/jjxiong/CAL_L2_AP_4.51_110_120_35_45/CAL_LID_L2_05kmAPro-Standard-V4-51.2007-01-12*D_Subset.hdf
+2025-06-03 22:46:23,629 - CALIOP_Processor - WARNING - No files found for 2007-01-12 and type D
+2025-06-03 22:46:23,634 - CALIOP_Processor - INFO - Searching for files with pattern: /data2/jjxiong/CAL_L2_AP_4.51_110_120_35_45/CAL_LID_L2_05kmAPro-Standard-V4-51.2007-01-12*N_Subset.hdf
+2025-06-03 22:46:23,642 - CALIOP_Processor - INFO - Found 1 files for 2007-01-12 type N
+2025-06-03 22:46:23,643 - CALIOP_Processor - INFO - Processing file: /data2/jjxiong/CAL_L2_AP_4.51_110_120_35_45/CAL_LID_L2_05kmAPro-Standard-V4-51.2007-01-12T18-12-21ZN_Subset.hdf
+2025-06-03 22:46:23,650 - CALIOP_Processor - INFO - Total profiles: 225, In region: 113
+2025-06-03 22:46:23,716 - CALIOP_Processor - ERROR - Error processing /data2/jjxiong/CAL_L2_AP_4.51_110_120_35_45/CAL_LID_L2_05kmAPro-Standard-V4-51.2007-01-12T18-12-21ZN_Subset.hdf: select: non-existent dataset
+2025-06-03 22:46:23,716 - CALIOP_Processor - INFO - Valid profiles for 2007-01-12 N: 0, Valid points: 0
+2025-06-03 22:46:23,720 - CALIOP_Processor - INFO - Day results: Total=0, InRegion=0, Valid=0
+2025-06-03 22:46:23,720 - CALIOP_Processor - INFO - Night results: Total=225, InRegion=113, Valid=0
+2025-06-03 22:46:23,720 - CALIOP_Processor - INFO - 
+================================================================================
+2025-06-03 22:46:23,720 - CALIOP_Processor - INFO - Processing 2007-01-13
+2025-06-03 22:46:23,720 - CALIOP_Processor - INFO - ================================================================================
+2025-06-03 22:46:23,721 - CALIOP_Processor - INFO - Searching for files with pattern: /data2/jjxiong/CAL_L2_AP_4.51_110_120_35_45/CAL_LID_L2_05kmAPro-Standard-V4-51.2007-01-13*D_Subset.hdf
+2025-06-03 22:46:23,727 - CALIOP_Processor - INFO - Found 1 files for 2007-01-13 type D
+2025-06-03 22:46:23,727 - CALIOP_Processor - INFO - Processing file: /data2/jjxiong/CAL_L2_AP_4.51_110_120_35_45/CAL_LID_L2_05kmAPro-Standard-V4-51.2007-01-13T04-52-07ZD_Subset.hdf
+2025-06-03 22:46:23,732 - CALIOP_Processor - INFO - Total profiles: 225, In region: 113
+2025-06-03 22:46:23,795 - CALIOP_Processor - ERROR - Error processing /data2/jjxiong/CAL_L2_AP_4.51_110_120_35_45/CAL_LID_L2_05kmAPro-Standard-V4-51.2007-01-13T04-52-07ZD_Subset.hdf: select: non-existent dataset
+2025-06-03 22:46:23,795 - CALIOP_Processor - INFO - Valid profiles for 2007-01-13 D: 0, Valid points: 0
+2025-06-03 22:46:23,795 - CALIOP_Processor - INFO - Searching for files with pattern: /data2/jjxiong/CAL_L2_AP_4.51_110_120_35_45/CAL_LID_L2_05kmAPro-Standard-V4-51.2007-01-13*N_Subset.hdf
+2025-06-03 22:46:23,801 - CALIOP_Processor - WARNING - No files found for 2007-01-13 and type N
+2025-06-03 22:46:23,828 - CALIOP_Processor - INFO - Day results: Total=225, InRegion=113, Valid=0
+2025-06-03 22:46:23,828 - CALIOP_Processor - INFO - Night results: Total=0, InRegion=0, Valid=0
+2025-06-03 22:46:23,828 - CALIOP_Processor - INFO - 
+================================================================================
+2025-06-03 22:46:23,828 - CALIOP_Processor - INFO - Processing 2007-01-14
+2025-06-03 22:46:23,828 - CALIOP_Processor - INFO - ================================================================================
+2025-06-03 22:46:23,828 - CALIOP_Processor - INFO - Searching for files with pattern: /data2/jjxiong/CAL_L2_AP_4.51_110_120_35_45/CAL_LID_L2_05kmAPro-Standard-V4-51.2007-01-14*D_Subset.hdf
+2025-06-03 22:46:23,833 - CALIOP_Processor - WARNING - No files found for 2007-01-14 and type D
+2025-06-03 22:46:23,839 - CALIOP_Processor - INFO - Searching for files with pattern: /data2/jjxiong/CAL_L2_AP_4.51_110_120_35_45/CAL_LID_L2_05kmAPro-Standard-V4-51.2007-01-14*N_Subset.hdf
+2025-06-03 22:46:23,844 - CALIOP_Processor - INFO - Found 1 files for 2007-01-14 type N
+2025-06-03 22:46:23,844 - CALIOP_Processor - INFO - Processing file: /data2/jjxiong/CAL_L2_AP_4.51_110_120_35_45/CAL_LID_L2_05kmAPro-Standard-V4-51.2007-01-14T18-00-07ZN_Subset.hdf
+2025-06-03 22:46:23,850 - CALIOP_Processor - INFO - Total profiles: 209, In region: 94
+2025-06-03 22:46:23,908 - CALIOP_Processor - ERROR - Error processing /data2/jjxiong/CAL_L2_AP_4.51_110_120_35_45/CAL_LID_L2_05kmAPro-Standard-V4-51.2007-01-14T18-00-07ZN_Subset.hdf: select: non-existent dataset
+2025-06-03 22:46:23,908 - CALIOP_Processor - INFO - Valid profiles for 2007-01-14 N: 0, Valid points: 0
+2025-06-03 22:46:23,959 - CALIOP_Processor - INFO - Day results: Total=0, InRegion=0, Valid=0
+2025-06-03 22:46:23,959 - CALIOP_Processor - INFO - Night results: Total=209, InRegion=94, Valid=0
+2025-06-03 22:46:23,959 - CALIOP_Processor - INFO - 
+================================================================================
+2025-06-03 22:46:23,959 - CALIOP_Processor - INFO - Processing 2007-01-15
+2025-06-03 22:46:23,959 - CALIOP_Processor - INFO - ================================================================================
+2025-06-03 22:46:23,959 - CALIOP_Processor - INFO - Searching for files with pattern: /data2/jjxiong/CAL_L2_AP_4.51_110_120_35_45/CAL_LID_L2_05kmAPro-Standard-V4-51.2007-01-15*D_Subset.hdf
+2025-06-03 22:46:23,965 - CALIOP_Processor - INFO - Found 1 files for 2007-01-15 type D
+2025-06-03 22:46:23,965 - CALIOP_Processor - INFO - Processing file: /data2/jjxiong/CAL_L2_AP_4.51_110_120_35_45/CAL_LID_L2_05kmAPro-Standard-V4-51.2007-01-15T04-39-49ZD_Subset.hdf
+2025-06-03 22:46:23,970 - CALIOP_Processor - INFO - Total profiles: 225, In region: 45
+2025-06-03 22:46:24,033 - CALIOP_Processor - ERROR - Error processing /data2/jjxiong/CAL_L2_AP_4.51_110_120_35_45/CAL_LID_L2_05kmAPro-Standard-V4-51.2007-01-15T04-39-49ZD_Subset.hdf: select: non-existent dataset
+2025-06-03 22:46:24,033 - CALIOP_Processor - INFO - Valid profiles for 2007-01-15 D: 0, Valid points: 0
+2025-06-03 22:46:24,033 - CALIOP_Processor - INFO - Searching for files with pattern: /data2/jjxiong/CAL_L2_AP_4.51_110_120_35_45/CAL_LID_L2_05kmAPro-Standard-V4-51.2007-01-15*N_Subset.hdf
+2025-06-03 22:46:24,039 - CALIOP_Processor - WARNING - No files found for 2007-01-15 and type N
+2025-06-03 22:46:24,098 - CALIOP_Processor - INFO - Day results: Total=225, InRegion=45, Valid=0
+2025-06-03 22:46:24,098 - CALIOP_Processor - INFO - Night results: Total=0, InRegion=0, Valid=0
+2025-06-03 22:46:24,098 - CALIOP_Processor - INFO - 
+================================================================================
+2025-06-03 22:46:24,098 - CALIOP_Processor - INFO - Processing 2007-01-16
+2025-06-03 22:46:24,098 - CALIOP_Processor - INFO - ================================================================================
+2025-06-03 22:46:24,098 - CALIOP_Processor - INFO - Searching for files with pattern: /data2/jjxiong/CAL_L2_AP_4.51_110_120_35_45/CAL_LID_L2_05kmAPro-Standard-V4-51.2007-01-16*D_Subset.hdf
+2025-06-03 22:46:24,104 - CALIOP_Processor - WARNING - No files found for 2007-01-16 and type D
+2025-06-03 22:46:24,109 - CALIOP_Processor - INFO - Searching for files with pattern: /data2/jjxiong/CAL_L2_AP_4.51_110_120_35_45/CAL_LID_L2_05kmAPro-Standard-V4-51.2007-01-16*N_Subset.hdf
+2025-06-03 22:46:24,115 - CALIOP_Processor - WARNING - No files found for 2007-01-16 and type N
+2025-06-03 22:46:24,143 - CALIOP_Processor - INFO - Day results: Total=0, InRegion=0, Valid=0
+2025-06-03 22:46:24,143 - CALIOP_Processor - INFO - Night results: Total=0, InRegion=0, Valid=0
+2025-06-03 22:46:24,144 - CALIOP_Processor - INFO - 
+================================================================================
+2025-06-03 22:46:24,144 - CALIOP_Processor - INFO - Processing 2007-01-17
+2025-06-03 22:46:24,144 - CALIOP_Processor - INFO - ================================================================================
+2025-06-03 22:46:24,144 - CALIOP_Processor - INFO - Searching for files with pattern: /data2/jjxiong/CAL_L2_AP_4.51_110_120_35_45/CAL_LID_L2_05kmAPro-Standard-V4-51.2007-01-17*D_Subset.hdf
+2025-06-03 22:46:24,158 - CALIOP_Processor - WARNING - No files found for 2007-01-17 and type D
+2025-06-03 22:46:24,164 - CALIOP_Processor - INFO - Searching for files with pattern: /data2/jjxiong/CAL_L2_AP_4.51_110_120_35_45/CAL_LID_L2_05kmAPro-Standard-V4-51.2007-01-17*N_Subset.hdf
+2025-06-03 22:46:24,170 - CALIOP_Processor - INFO - Found 1 files for 2007-01-17 type N
+2025-06-03 22:46:24,170 - CALIOP_Processor - INFO - Processing file: /data2/jjxiong/CAL_L2_AP_4.51_110_120_35_45/CAL_LID_L2_05kmAPro-Standard-V4-51.2007-01-17T18-31-11ZN_Subset.hdf
+2025-06-03 22:46:24,174 - CALIOP_Processor - INFO - Total profiles: 174, In region: 0
+2025-06-03 22:46:24,226 - CALIOP_Processor - ERROR - Error processing /data2/jjxiong/CAL_L2_AP_4.51_110_120_35_45/CAL_LID_L2_05kmAPro-Standard-V4-51.2007-01-17T18-31-11ZN_Subset.hdf: select: non-existent dataset
+2025-06-03 22:46:24,226 - CALIOP_Processor - INFO - Valid profiles for 2007-01-17 N: 0, Valid points: 0
+2025-06-03 22:46:24,238 - CALIOP_Processor - INFO - Day results: Total=0, InRegion=0, Valid=0
+2025-06-03 22:46:24,238 - CALIOP_Processor - INFO - Night results: Total=174, InRegion=0, Valid=0
+2025-06-03 22:46:24,238 - CALIOP_Processor - INFO - 
+================================================================================
+2025-06-03 22:46:24,238 - CALIOP_Processor - INFO - Processing 2007-01-18
+2025-06-03 22:46:24,238 - CALIOP_Processor - INFO - ================================================================================
+2025-06-03 22:46:24,238 - CALIOP_Processor - INFO - Searching for files with pattern: /data2/jjxiong/CAL_L2_AP_4.51_110_120_35_45/CAL_LID_L2_05kmAPro-Standard-V4-51.2007-01-18*D_Subset.hdf
+2025-06-03 22:46:24,244 - CALIOP_Processor - INFO - Found 1 files for 2007-01-18 type D
+2025-06-03 22:46:24,244 - CALIOP_Processor - INFO - Processing file: /data2/jjxiong/CAL_L2_AP_4.51_110_120_35_45/CAL_LID_L2_05kmAPro-Standard-V4-51.2007-01-18T05-10-57ZD_Subset.hdf
+2025-06-03 22:46:24,249 - CALIOP_Processor - INFO - Total profiles: 165, In region: 0
+2025-06-03 22:46:24,297 - CALIOP_Processor - ERROR - Error processing /data2/jjxiong/CAL_L2_AP_4.51_110_120_35_45/CAL_LID_L2_05kmAPro-Standard-V4-51.2007-01-18T05-10-57ZD_Subset.hdf: select: non-existent dataset
+2025-06-03 22:46:24,298 - CALIOP_Processor - INFO - Valid profiles for 2007-01-18 D: 0, Valid points: 0
+2025-06-03 22:46:24,298 - CALIOP_Processor - INFO - Searching for files with pattern: /data2/jjxiong/CAL_L2_AP_4.51_110_120_35_45/CAL_LID_L2_05kmAPro-Standard-V4-51.2007-01-18*N_Subset.hdf
+2025-06-03 22:46:24,304 - CALIOP_Processor - WARNING - No files found for 2007-01-18 and type N
+2025-06-03 22:46:24,401 - CALIOP_Processor - INFO - Day results: Total=165, InRegion=0, Valid=0
+2025-06-03 22:46:24,401 - CALIOP_Processor - INFO - Night results: Total=0, InRegion=0, Valid=0
+2025-06-03 22:46:24,401 - CALIOP_Processor - INFO - 
+================================================================================
+2025-06-03 22:46:24,401 - CALIOP_Processor - INFO - Processing 2007-01-19
+2025-06-03 22:46:24,401 - CALIOP_Processor - INFO - ================================================================================
+2025-06-03 22:46:24,401 - CALIOP_Processor - INFO - Searching for files with pattern: /data2/jjxiong/CAL_L2_AP_4.51_110_120_35_45/CAL_LID_L2_05kmAPro-Standard-V4-51.2007-01-19*D_Subset.hdf
+2025-06-03 22:46:24,407 - CALIOP_Processor - WARNING - No files found for 2007-01-19 and type D
+2025-06-03 22:46:24,413 - CALIOP_Processor - INFO - Searching for files with pattern: /data2/jjxiong/CAL_L2_AP_4.51_110_120_35_45/CAL_LID_L2_05kmAPro-Standard-V4-51.2007-01-19*N_Subset.hdf
+2025-06-03 22:46:24,418 - CALIOP_Processor - INFO - Found 1 files for 2007-01-19 type N
+2025-06-03 22:46:24,418 - CALIOP_Processor - INFO - Processing file: /data2/jjxiong/CAL_L2_AP_4.51_110_120_35_45/CAL_LID_L2_05kmAPro-Standard-V4-51.2007-01-19T18-18-57ZN_Subset.hdf
+2025-06-03 22:46:24,423 - CALIOP_Processor - INFO - Total profiles: 225, In region: 17
+2025-06-03 22:46:24,486 - CALIOP_Processor - ERROR - Error processing /data2/jjxiong/CAL_L2_AP_4.51_110_120_35_45/CAL_LID_L2_05kmAPro-Standard-V4-51.2007-01-19T18-18-57ZN_Subset.hdf: select: non-existent dataset
+2025-06-03 22:46:24,486 - CALIOP_Processor - INFO - Valid profiles for 2007-01-19 N: 0, Valid points: 0
+2025-06-03 22:46:24,546 - CALIOP_Processor - INFO - Day results: Total=0, InRegion=0, Valid=0
+2025-06-03 22:46:24,546 - CALIOP_Processor - INFO - Night results: Total=225, InRegion=17, Valid=0
+2025-06-03 22:46:24,546 - CALIOP_Processor - INFO - 
+================================================================================
+2025-06-03 22:46:24,546 - CALIOP_Processor - INFO - Processing 2007-01-20
+2025-06-03 22:46:24,546 - CALIOP_Processor - INFO - ================================================================================
+2025-06-03 22:46:24,546 - CALIOP_Processor - INFO - Searching for files with pattern: /data2/jjxiong/CAL_L2_AP_4.51_110_120_35_45/CAL_LID_L2_05kmAPro-Standard-V4-51.2007-01-20*D_Subset.hdf
+2025-06-03 22:46:24,552 - CALIOP_Processor - INFO - Found 1 files for 2007-01-20 type D
+2025-06-03 22:46:24,552 - CALIOP_Processor - INFO - Processing file: /data2/jjxiong/CAL_L2_AP_4.51_110_120_35_45/CAL_LID_L2_05kmAPro-Standard-V4-51.2007-01-20T04-58-43ZD_Subset.hdf
+2025-06-03 22:46:24,557 - CALIOP_Processor - INFO - Total profiles: 225, In region: 78
+2025-06-03 22:46:24,621 - CALIOP_Processor - ERROR - Error processing /data2/jjxiong/CAL_L2_AP_4.51_110_120_35_45/CAL_LID_L2_05kmAPro-Standard-V4-51.2007-01-20T04-58-43ZD_Subset.hdf: select: non-existent dataset
+2025-06-03 22:46:24,621 - CALIOP_Processor - INFO - Valid profiles for 2007-01-20 D: 0, Valid points: 0
+2025-06-03 22:46:24,622 - CALIOP_Processor - INFO - Searching for files with pattern: /data2/jjxiong/CAL_L2_AP_4.51_110_120_35_45/CAL_LID_L2_05kmAPro-Standard-V4-51.2007-01-20*N_Subset.hdf
+2025-06-03 22:46:24,628 - CALIOP_Processor - WARNING - No files found for 2007-01-20 and type N
+2025-06-03 22:46:24,635 - CALIOP_Processor - INFO - Day results: Total=225, InRegion=78, Valid=0
+2025-06-03 22:46:24,635 - CALIOP_Processor - INFO - Night results: Total=0, InRegion=0, Valid=0
+2025-06-03 22:46:24,635 - CALIOP_Processor - INFO - 
+================================================================================
+2025-06-03 22:46:24,635 - CALIOP_Processor - INFO - Processing 2007-01-21
+2025-06-03 22:46:24,635 - CALIOP_Processor - INFO - ================================================================================
+2025-06-03 22:46:24,635 - CALIOP_Processor - INFO - Searching for files with pattern: /data2/jjxiong/CAL_L2_AP_4.51_110_120_35_45/CAL_LID_L2_05kmAPro-Standard-V4-51.2007-01-21*D_Subset.hdf
+2025-06-03 22:46:24,641 - CALIOP_Processor - WARNING - No files found for 2007-01-21 and type D
+2025-06-03 22:46:24,647 - CALIOP_Processor - INFO - Searching for files with pattern: /data2/jjxiong/CAL_L2_AP_4.51_110_120_35_45/CAL_LID_L2_05kmAPro-Standard-V4-51.2007-01-21*N_Subset.hdf
+2025-06-03 22:46:24,652 - CALIOP_Processor - INFO - Found 1 files for 2007-01-21 type N
+2025-06-03 22:46:24,652 - CALIOP_Processor - INFO - Processing file: /data2/jjxiong/CAL_L2_AP_4.51_110_120_35_45/CAL_LID_L2_05kmAPro-Standard-V4-51.2007-01-21T18-06-48ZN_Subset.hdf
+2025-06-03 22:46:24,658 - CALIOP_Processor - INFO - Total profiles: 224, In region: 113
+2025-06-03 22:46:24,736 - CALIOP_Processor - ERROR - Error processing /data2/jjxiong/CAL_L2_AP_4.51_110_120_35_45/CAL_LID_L2_05kmAPro-Standard-V4-51.2007-01-21T18-06-48ZN_Subset.hdf: select: non-existent dataset
+2025-06-03 22:46:24,736 - CALIOP_Processor - INFO - Valid profiles for 2007-01-21 N: 0, Valid points: 0
+2025-06-03 22:46:24,738 - CALIOP_Processor - INFO - Day results: Total=0, InRegion=0, Valid=0
+2025-06-03 22:46:24,738 - CALIOP_Processor - INFO - Night results: Total=224, InRegion=113, Valid=0
+2025-06-03 22:46:24,739 - CALIOP_Processor - INFO - 
+================================================================================
+2025-06-03 22:46:24,739 - CALIOP_Processor - INFO - Processing 2007-01-22
+2025-06-03 22:46:24,739 - CALIOP_Processor - INFO - ================================================================================
+2025-06-03 22:46:24,739 - CALIOP_Processor - INFO - Searching for files with pattern: /data2/jjxiong/CAL_L2_AP_4.51_110_120_35_45/CAL_LID_L2_05kmAPro-Standard-V4-51.2007-01-22*D_Subset.hdf
+2025-06-03 22:46:24,745 - CALIOP_Processor - INFO - Found 1 files for 2007-01-22 type D
+2025-06-03 22:46:24,745 - CALIOP_Processor - INFO - Processing file: /data2/jjxiong/CAL_L2_AP_4.51_110_120_35_45/CAL_LID_L2_05kmAPro-Standard-V4-51.2007-01-22T04-46-30ZD_Subset.hdf
+2025-06-03 22:46:24,751 - CALIOP_Processor - INFO - Total profiles: 225, In region: 113
+2025-06-03 22:46:24,815 - CALIOP_Processor - ERROR - Error processing /data2/jjxiong/CAL_L2_AP_4.51_110_120_35_45/CAL_LID_L2_05kmAPro-Standard-V4-51.2007-01-22T04-46-30ZD_Subset.hdf: select: non-existent dataset
+2025-06-03 22:46:24,815 - CALIOP_Processor - INFO - Valid profiles for 2007-01-22 D: 0, Valid points: 0
+2025-06-03 22:46:24,816 - CALIOP_Processor - INFO - Searching for files with pattern: /data2/jjxiong/CAL_L2_AP_4.51_110_120_35_45/CAL_LID_L2_05kmAPro-Standard-V4-51.2007-01-22*N_Subset.hdf
+2025-06-03 22:46:24,822 - CALIOP_Processor - WARNING - No files found for 2007-01-22 and type N
+2025-06-03 22:46:24,839 - CALIOP_Processor - INFO - Day results: Total=225, InRegion=113, Valid=0
+2025-06-03 22:46:24,839 - CALIOP_Processor - INFO - Night results: Total=0, InRegion=0, Valid=0
+2025-06-03 22:46:24,839 - CALIOP_Processor - INFO - 
+================================================================================
+2025-06-03 22:46:24,839 - CALIOP_Processor - INFO - Processing 2007-01-23
+2025-06-03 22:46:24,839 - CALIOP_Processor - INFO - ================================================================================
+2025-06-03 22:46:24,839 - CALIOP_Processor - INFO - Searching for files with pattern: /data2/jjxiong/CAL_L2_AP_4.51_110_120_35_45/CAL_LID_L2_05kmAPro-Standard-V4-51.2007-01-23*D_Subset.hdf
+2025-06-03 22:46:24,845 - CALIOP_Processor - WARNING - No files found for 2007-01-23 and type D
+2025-06-03 22:46:24,850 - CALIOP_Processor - INFO - Searching for files with pattern: /data2/jjxiong/CAL_L2_AP_4.51_110_120_35_45/CAL_LID_L2_05kmAPro-Standard-V4-51.2007-01-23*N_Subset.hdf
+2025-06-03 22:46:24,856 - CALIOP_Processor - INFO - Found 1 files for 2007-01-23 type N
+2025-06-03 22:46:24,856 - CALIOP_Processor - INFO - Processing file: /data2/jjxiong/CAL_L2_AP_4.51_110_120_35_45/CAL_LID_L2_05kmAPro-Standard-V4-51.2007-01-23T17-54-34ZN_Subset.hdf
+2025-06-03 22:46:24,860 - CALIOP_Processor - INFO - Total profiles: 106, In region: 9
+2025-06-03 22:46:24,894 - CALIOP_Processor - ERROR - Error processing /data2/jjxiong/CAL_L2_AP_4.51_110_120_35_45/CAL_LID_L2_05kmAPro-Standard-V4-51.2007-01-23T17-54-34ZN_Subset.hdf: select: non-existent dataset
+2025-06-03 22:46:24,894 - CALIOP_Processor - INFO - Valid profiles for 2007-01-23 N: 0, Valid points: 0
+2025-06-03 22:46:24,897 - CALIOP_Processor - INFO - Day results: Total=0, InRegion=0, Valid=0
+2025-06-03 22:46:24,897 - CALIOP_Processor - INFO - Night results: Total=106, InRegion=9, Valid=0
+2025-06-03 22:46:24,897 - CALIOP_Processor - INFO - 
+================================================================================
+2025-06-03 22:46:24,897 - CALIOP_Processor - INFO - Processing 2007-01-24
+2025-06-03 22:46:24,897 - CALIOP_Processor - INFO - ================================================================================
+2025-06-03 22:46:24,897 - CALIOP_Processor - INFO - Searching for files with pattern: /data2/jjxiong/CAL_L2_AP_4.51_110_120_35_45/CAL_LID_L2_05kmAPro-Standard-V4-51.2007-01-24*D_Subset.hdf
+2025-06-03 22:46:24,902 - CALIOP_Processor - INFO - Found 1 files for 2007-01-24 type D
+2025-06-03 22:46:24,902 - CALIOP_Processor - INFO - Processing file: /data2/jjxiong/CAL_L2_AP_4.51_110_120_35_45/CAL_LID_L2_05kmAPro-Standard-V4-51.2007-01-24T04-34-21ZD_Subset.hdf
+2025-06-03 22:46:24,907 - CALIOP_Processor - INFO - Total profiles: 112, In region: 0
+2025-06-03 22:46:24,942 - CALIOP_Processor - ERROR - Error processing /data2/jjxiong/CAL_L2_AP_4.51_110_120_35_45/CAL_LID_L2_05kmAPro-Standard-V4-51.2007-01-24T04-34-21ZD_Subset.hdf: select: non-existent dataset
+2025-06-03 22:46:24,942 - CALIOP_Processor - INFO - Valid profiles for 2007-01-24 D: 0, Valid points: 0
+2025-06-03 22:46:24,942 - CALIOP_Processor - INFO - Searching for files with pattern: /data2/jjxiong/CAL_L2_AP_4.51_110_120_35_45/CAL_LID_L2_05kmAPro-Standard-V4-51.2007-01-24*N_Subset.hdf
+2025-06-03 22:46:24,948 - CALIOP_Processor - INFO - Found 1 files for 2007-01-24 type N
+2025-06-03 22:46:24,948 - CALIOP_Processor - INFO - Processing file: /data2/jjxiong/CAL_L2_AP_4.51_110_120_35_45/CAL_LID_L2_05kmAPro-Standard-V4-51.2007-01-24T18-37-58ZN_Subset.hdf
+2025-06-03 22:46:24,952 - CALIOP_Processor - INFO - Total profiles: 63, In region: 0
+2025-06-03 22:46:24,975 - CALIOP_Processor - ERROR - Error processing /data2/jjxiong/CAL_L2_AP_4.51_110_120_35_45/CAL_LID_L2_05kmAPro-Standard-V4-51.2007-01-24T18-37-58ZN_Subset.hdf: select: non-existent dataset
+2025-06-03 22:46:24,975 - CALIOP_Processor - INFO - Valid profiles for 2007-01-24 N: 0, Valid points: 0
+2025-06-03 22:46:24,985 - CALIOP_Processor - INFO - Day results: Total=112, InRegion=0, Valid=0
+2025-06-03 22:46:24,985 - CALIOP_Processor - INFO - Night results: Total=63, InRegion=0, Valid=0
+2025-06-03 22:46:24,985 - CALIOP_Processor - INFO - 
+================================================================================
+2025-06-03 22:46:24,985 - CALIOP_Processor - INFO - Processing 2007-01-25
+2025-06-03 22:46:24,986 - CALIOP_Processor - INFO - ================================================================================
+2025-06-03 22:46:24,986 - CALIOP_Processor - INFO - Searching for files with pattern: /data2/jjxiong/CAL_L2_AP_4.51_110_120_35_45/CAL_LID_L2_05kmAPro-Standard-V4-51.2007-01-25*D_Subset.hdf
+2025-06-03 22:46:24,992 - CALIOP_Processor - INFO - Found 1 files for 2007-01-25 type D
+2025-06-03 22:46:24,992 - CALIOP_Processor - INFO - Processing file: /data2/jjxiong/CAL_L2_AP_4.51_110_120_35_45/CAL_LID_L2_05kmAPro-Standard-V4-51.2007-01-25T05-17-44ZD_Subset.hdf
+2025-06-03 22:46:24,996 - CALIOP_Processor - INFO - Total profiles: 52, In region: 0
+2025-06-03 22:46:25,017 - CALIOP_Processor - ERROR - Error processing /data2/jjxiong/CAL_L2_AP_4.51_110_120_35_45/CAL_LID_L2_05kmAPro-Standard-V4-51.2007-01-25T05-17-44ZD_Subset.hdf: select: non-existent dataset
+2025-06-03 22:46:25,017 - CALIOP_Processor - INFO - Valid profiles for 2007-01-25 D: 0, Valid points: 0
+2025-06-03 22:46:25,017 - CALIOP_Processor - INFO - Searching for files with pattern: /data2/jjxiong/CAL_L2_AP_4.51_110_120_35_45/CAL_LID_L2_05kmAPro-Standard-V4-51.2007-01-25*N_Subset.hdf
+2025-06-03 22:46:25,023 - CALIOP_Processor - WARNING - No files found for 2007-01-25 and type N
+2025-06-03 22:46:25,030 - CALIOP_Processor - INFO - Day results: Total=52, InRegion=0, Valid=0
+2025-06-03 22:46:25,030 - CALIOP_Processor - INFO - Night results: Total=0, InRegion=0, Valid=0
+2025-06-03 22:46:25,030 - CALIOP_Processor - INFO - 
+================================================================================
+2025-06-03 22:46:25,031 - CALIOP_Processor - INFO - Processing 2007-01-26
+2025-06-03 22:46:25,031 - CALIOP_Processor - INFO - ================================================================================
+2025-06-03 22:46:25,031 - CALIOP_Processor - INFO - Searching for files with pattern: /data2/jjxiong/CAL_L2_AP_4.51_110_120_35_45/CAL_LID_L2_05kmAPro-Standard-V4-51.2007-01-26*D_Subset.hdf
+2025-06-03 22:46:25,036 - CALIOP_Processor - WARNING - No files found for 2007-01-26 and type D
+2025-06-03 22:46:25,041 - CALIOP_Processor - INFO - Searching for files with pattern: /data2/jjxiong/CAL_L2_AP_4.51_110_120_35_45/CAL_LID_L2_05kmAPro-Standard-V4-51.2007-01-26*N_Subset.hdf
+2025-06-03 22:46:25,047 - CALIOP_Processor - INFO - Found 1 files for 2007-01-26 type N
+2025-06-03 22:46:25,047 - CALIOP_Processor - INFO - Processing file: /data2/jjxiong/CAL_L2_AP_4.51_110_120_35_45/CAL_LID_L2_05kmAPro-Standard-V4-51.2007-01-26T18-25-44ZN_Subset.hdf
+2025-06-03 22:46:25,051 - CALIOP_Processor - INFO - Total profiles: 225, In region: 0
+2025-06-03 22:46:25,114 - CALIOP_Processor - ERROR - Error processing /data2/jjxiong/CAL_L2_AP_4.51_110_120_35_45/CAL_LID_L2_05kmAPro-Standard-V4-51.2007-01-26T18-25-44ZN_Subset.hdf: select: non-existent dataset
+2025-06-03 22:46:25,114 - CALIOP_Processor - INFO - Valid profiles for 2007-01-26 N: 0, Valid points: 0
+2025-06-03 22:46:25,116 - CALIOP_Processor - INFO - Day results: Total=0, InRegion=0, Valid=0
+2025-06-03 22:46:25,116 - CALIOP_Processor - INFO - Night results: Total=225, InRegion=0, Valid=0
+2025-06-03 22:46:25,116 - CALIOP_Processor - INFO - 
+================================================================================
+2025-06-03 22:46:25,116 - CALIOP_Processor - INFO - Processing 2007-01-27
+2025-06-03 22:46:25,116 - CALIOP_Processor - INFO - ================================================================================
+2025-06-03 22:46:25,116 - CALIOP_Processor - INFO - Searching for files with pattern: /data2/jjxiong/CAL_L2_AP_4.51_110_120_35_45/CAL_LID_L2_05kmAPro-Standard-V4-51.2007-01-27*D_Subset.hdf
+2025-06-03 22:46:25,122 - CALIOP_Processor - INFO - Found 1 files for 2007-01-27 type D
+2025-06-03 22:46:25,122 - CALIOP_Processor - INFO - Processing file: /data2/jjxiong/CAL_L2_AP_4.51_110_120_35_45/CAL_LID_L2_05kmAPro-Standard-V4-51.2007-01-27T05-05-30ZD_Subset.hdf
+2025-06-03 22:46:25,126 - CALIOP_Processor - INFO - Total profiles: 225, In region: 0
+2025-06-03 22:46:25,188 - CALIOP_Processor - ERROR - Error processing /data2/jjxiong/CAL_L2_AP_4.51_110_120_35_45/CAL_LID_L2_05kmAPro-Standard-V4-51.2007-01-27T05-05-30ZD_Subset.hdf: select: non-existent dataset
+2025-06-03 22:46:25,189 - CALIOP_Processor - INFO - Valid profiles for 2007-01-27 D: 0, Valid points: 0
+2025-06-03 22:46:25,189 - CALIOP_Processor - INFO - Searching for files with pattern: /data2/jjxiong/CAL_L2_AP_4.51_110_120_35_45/CAL_LID_L2_05kmAPro-Standard-V4-51.2007-01-27*N_Subset.hdf
+2025-06-03 22:46:25,195 - CALIOP_Processor - WARNING - No files found for 2007-01-27 and type N
+2025-06-03 22:46:25,202 - CALIOP_Processor - INFO - Day results: Total=225, InRegion=0, Valid=0
+2025-06-03 22:46:25,202 - CALIOP_Processor - INFO - Night results: Total=0, InRegion=0, Valid=0
+2025-06-03 22:46:25,202 - CALIOP_Processor - INFO - 
+================================================================================
+2025-06-03 22:46:25,202 - CALIOP_Processor - INFO - Processing 2007-01-28
+2025-06-03 22:46:25,202 - CALIOP_Processor - INFO - ================================================================================
+2025-06-03 22:46:25,202 - CALIOP_Processor - INFO - Searching for files with pattern: /data2/jjxiong/CAL_L2_AP_4.51_110_120_35_45/CAL_LID_L2_05kmAPro-Standard-V4-51.2007-01-28*D_Subset.hdf
+2025-06-03 22:46:25,208 - CALIOP_Processor - WARNING - No files found for 2007-01-28 and type D
+2025-06-03 22:46:25,213 - CALIOP_Processor - INFO - Searching for files with pattern: /data2/jjxiong/CAL_L2_AP_4.51_110_120_35_45/CAL_LID_L2_05kmAPro-Standard-V4-51.2007-01-28*N_Subset.hdf
+2025-06-03 22:46:25,219 - CALIOP_Processor - INFO - Found 1 files for 2007-01-28 type N
+2025-06-03 22:46:25,219 - CALIOP_Processor - INFO - Processing file: /data2/jjxiong/CAL_L2_AP_4.51_110_120_35_45/CAL_LID_L2_05kmAPro-Standard-V4-51.2007-01-28T18-13-35ZN_Subset.hdf
+2025-06-03 22:46:25,224 - CALIOP_Processor - INFO - Total profiles: 225, In region: 112
+2025-06-03 22:46:25,287 - CALIOP_Processor - ERROR - Error processing /data2/jjxiong/CAL_L2_AP_4.51_110_120_35_45/CAL_LID_L2_05kmAPro-Standard-V4-51.2007-01-28T18-13-35ZN_Subset.hdf: select: non-existent dataset
+2025-06-03 22:46:25,287 - CALIOP_Processor - INFO - Valid profiles for 2007-01-28 N: 0, Valid points: 0
+2025-06-03 22:46:25,289 - CALIOP_Processor - INFO - Day results: Total=0, InRegion=0, Valid=0
+2025-06-03 22:46:25,289 - CALIOP_Processor - INFO - Night results: Total=225, InRegion=112, Valid=0
+2025-06-03 22:46:25,289 - CALIOP_Processor - INFO - 
+================================================================================
+2025-06-03 22:46:25,289 - CALIOP_Processor - INFO - Processing 2007-01-29
+2025-06-03 22:46:25,289 - CALIOP_Processor - INFO - ================================================================================
+2025-06-03 22:46:25,289 - CALIOP_Processor - INFO - Searching for files with pattern: /data2/jjxiong/CAL_L2_AP_4.51_110_120_35_45/CAL_LID_L2_05kmAPro-Standard-V4-51.2007-01-29*D_Subset.hdf
+2025-06-03 22:46:25,295 - CALIOP_Processor - INFO - Found 1 files for 2007-01-29 type D
+2025-06-03 22:46:25,295 - CALIOP_Processor - INFO - Processing file: /data2/jjxiong/CAL_L2_AP_4.51_110_120_35_45/CAL_LID_L2_05kmAPro-Standard-V4-51.2007-01-29T04-53-21ZD_Subset.hdf
+2025-06-03 22:46:25,300 - CALIOP_Processor - INFO - Total profiles: 225, In region: 112
+2025-06-03 22:46:25,362 - CALIOP_Processor - ERROR - Error processing /data2/jjxiong/CAL_L2_AP_4.51_110_120_35_45/CAL_LID_L2_05kmAPro-Standard-V4-51.2007-01-29T04-53-21ZD_Subset.hdf: select: non-existent dataset
+2025-06-03 22:46:25,364 - CALIOP_Processor - INFO - Valid profiles for 2007-01-29 D: 0, Valid points: 0
+2025-06-03 22:46:25,365 - CALIOP_Processor - INFO - Searching for files with pattern: /data2/jjxiong/CAL_L2_AP_4.51_110_120_35_45/CAL_LID_L2_05kmAPro-Standard-V4-51.2007-01-29*N_Subset.hdf
+2025-06-03 22:46:25,370 - CALIOP_Processor - WARNING - No files found for 2007-01-29 and type N
+2025-06-03 22:46:25,382 - CALIOP_Processor - INFO - Day results: Total=225, InRegion=112, Valid=0
+2025-06-03 22:46:25,382 - CALIOP_Processor - INFO - Night results: Total=0, InRegion=0, Valid=0
+2025-06-03 22:46:25,382 - CALIOP_Processor - INFO - 
+================================================================================
+2025-06-03 22:46:25,382 - CALIOP_Processor - INFO - Processing 2007-01-30
+2025-06-03 22:46:25,382 - CALIOP_Processor - INFO - ================================================================================
+2025-06-03 22:46:25,382 - CALIOP_Processor - INFO - Searching for files with pattern: /data2/jjxiong/CAL_L2_AP_4.51_110_120_35_45/CAL_LID_L2_05kmAPro-Standard-V4-51.2007-01-30*D_Subset.hdf
+2025-06-03 22:46:25,387 - CALIOP_Processor - WARNING - No files found for 2007-01-30 and type D
+2025-06-03 22:46:25,393 - CALIOP_Processor - INFO - Searching for files with pattern: /data2/jjxiong/CAL_L2_AP_4.51_110_120_35_45/CAL_LID_L2_05kmAPro-Standard-V4-51.2007-01-30*N_Subset.hdf
+2025-06-03 22:46:25,398 - CALIOP_Processor - INFO - Found 1 files for 2007-01-30 type N
+2025-06-03 22:46:25,398 - CALIOP_Processor - INFO - Processing file: /data2/jjxiong/CAL_L2_AP_4.51_110_120_35_45/CAL_LID_L2_05kmAPro-Standard-V4-51.2007-01-30T18-01-26ZN_Subset.hdf
+2025-06-03 22:46:25,403 - CALIOP_Processor - INFO - Total profiles: 211, In region: 97
+2025-06-03 22:46:25,462 - CALIOP_Processor - ERROR - Error processing /data2/jjxiong/CAL_L2_AP_4.51_110_120_35_45/CAL_LID_L2_05kmAPro-Standard-V4-51.2007-01-30T18-01-26ZN_Subset.hdf: select: non-existent dataset
+2025-06-03 22:46:25,462 - CALIOP_Processor - INFO - Valid profiles for 2007-01-30 N: 0, Valid points: 0
+2025-06-03 22:46:25,465 - CALIOP_Processor - INFO - Day results: Total=0, InRegion=0, Valid=0
+2025-06-03 22:46:25,465 - CALIOP_Processor - INFO - Night results: Total=211, InRegion=97, Valid=0
+2025-06-03 22:46:25,465 - CALIOP_Processor - INFO - 
+================================================================================
+2025-06-03 22:46:25,465 - CALIOP_Processor - INFO - Processing 2007-01-31
+2025-06-03 22:46:25,465 - CALIOP_Processor - INFO - ================================================================================
+2025-06-03 22:46:25,465 - CALIOP_Processor - INFO - Searching for files with pattern: /data2/jjxiong/CAL_L2_AP_4.51_110_120_35_45/CAL_LID_L2_05kmAPro-Standard-V4-51.2007-01-31*D_Subset.hdf
+2025-06-03 22:46:25,471 - CALIOP_Processor - INFO - Found 1 files for 2007-01-31 type D
+2025-06-03 22:46:25,471 - CALIOP_Processor - INFO - Processing file: /data2/jjxiong/CAL_L2_AP_4.51_110_120_35_45/CAL_LID_L2_05kmAPro-Standard-V4-51.2007-01-31T04-41-13ZD_Subset.hdf
+2025-06-03 22:46:25,476 - CALIOP_Processor - INFO - Total profiles: 225, In region: 45
+2025-06-03 22:46:25,538 - CALIOP_Processor - ERROR - Error processing /data2/jjxiong/CAL_L2_AP_4.51_110_120_35_45/CAL_LID_L2_05kmAPro-Standard-V4-51.2007-01-31T04-41-13ZD_Subset.hdf: select: non-existent dataset
+2025-06-03 22:46:25,538 - CALIOP_Processor - INFO - Valid profiles for 2007-01-31 D: 0, Valid points: 0
+2025-06-03 22:46:25,539 - CALIOP_Processor - INFO - Searching for files with pattern: /data2/jjxiong/CAL_L2_AP_4.51_110_120_35_45/CAL_LID_L2_05kmAPro-Standard-V4-51.2007-01-31*N_Subset.hdf
+2025-06-03 22:46:25,544 - CALIOP_Processor - WARNING - No files found for 2007-01-31 and type N
+2025-06-03 22:46:25,553 - CALIOP_Processor - INFO - Day results: Total=225, InRegion=45, Valid=0
+2025-06-03 22:46:25,553 - CALIOP_Processor - INFO - Night results: Total=0, InRegion=0, Valid=0
+2025-06-03 22:46:25,553 - CALIOP_Processor - INFO - 
+================================================================================
+2025-06-03 22:46:25,553 - CALIOP_Processor - INFO - Processing 2007-02-01
+2025-06-03 22:46:25,553 - CALIOP_Processor - INFO - ================================================================================
+2025-06-03 22:46:25,553 - CALIOP_Processor - INFO - Searching for files with pattern: /data2/jjxiong/CAL_L2_AP_4.51_110_120_35_45/CAL_LID_L2_05kmAPro-Standard-V4-51.2007-02-01*D_Subset.hdf
+2025-06-03 22:46:25,559 - CALIOP_Processor - WARNING - No files found for 2007-02-01 and type D
+2025-06-03 22:46:25,564 - CALIOP_Processor - INFO - Searching for files with pattern: /data2/jjxiong/CAL_L2_AP_4.51_110_120_35_45/CAL_LID_L2_05kmAPro-Standard-V4-51.2007-02-01*N_Subset.hdf
+2025-06-03 22:46:25,570 - CALIOP_Processor - WARNING - No files found for 2007-02-01 and type N
+2025-06-03 22:46:25,577 - CALIOP_Processor - INFO - Day results: Total=0, InRegion=0, Valid=0
+2025-06-03 22:46:25,577 - CALIOP_Processor - INFO - Night results: Total=0, InRegion=0, Valid=0
+2025-06-03 22:46:25,577 - CALIOP_Processor - INFO - 
+================================================================================
+2025-06-03 22:46:25,577 - CALIOP_Processor - INFO - Processing 2007-02-02
+2025-06-03 22:46:25,577 - CALIOP_Processor - INFO - ================================================================================
+2025-06-03 22:46:25,577 - CALIOP_Processor - INFO - Searching for files with pattern: /data2/jjxiong/CAL_L2_AP_4.51_110_120_35_45/CAL_LID_L2_05kmAPro-Standard-V4-51.2007-02-02*D_Subset.hdf
+2025-06-03 22:46:25,582 - CALIOP_Processor - INFO - Found 1 files for 2007-02-02 type D
+2025-06-03 22:46:25,582 - CALIOP_Processor - INFO - Processing file: /data2/jjxiong/CAL_L2_AP_4.51_110_120_35_45/CAL_LID_L2_05kmAPro-Standard-V4-51.2007-02-02T04-29-04ZD_Subset.hdf
+2025-06-03 22:46:25,586 - CALIOP_Processor - INFO - Total profiles: 10, In region: 0
+2025-06-03 22:46:25,596 - CALIOP_Processor - ERROR - Error processing /data2/jjxiong/CAL_L2_AP_4.51_110_120_35_45/CAL_LID_L2_05kmAPro-Standard-V4-51.2007-02-02T04-29-04ZD_Subset.hdf: select: non-existent dataset
+2025-06-03 22:46:25,596 - CALIOP_Processor - INFO - Valid profiles for 2007-02-02 D: 0, Valid points: 0
+2025-06-03 22:46:25,597 - CALIOP_Processor - INFO - Searching for files with pattern: /data2/jjxiong/CAL_L2_AP_4.51_110_120_35_45/CAL_LID_L2_05kmAPro-Standard-V4-51.2007-02-02*N_Subset.hdf
+2025-06-03 22:46:25,602 - CALIOP_Processor - INFO - Found 1 files for 2007-02-02 type N
+2025-06-03 22:46:25,602 - CALIOP_Processor - INFO - Processing file: /data2/jjxiong/CAL_L2_AP_4.51_110_120_35_45/CAL_LID_L2_05kmAPro-Standard-V4-51.2007-02-02T18-32-36ZN_Subset.hdf
+2025-06-03 22:46:25,606 - CALIOP_Processor - INFO - Total profiles: 171, In region: 0
+2025-06-03 22:46:25,655 - CALIOP_Processor - ERROR - Error processing /data2/jjxiong/CAL_L2_AP_4.51_110_120_35_45/CAL_LID_L2_05kmAPro-Standard-V4-51.2007-02-02T18-32-36ZN_Subset.hdf: select: non-existent dataset
+2025-06-03 22:46:25,655 - CALIOP_Processor - INFO - Valid profiles for 2007-02-02 N: 0, Valid points: 0
+2025-06-03 22:46:25,658 - CALIOP_Processor - INFO - Day results: Total=10, InRegion=0, Valid=0
+2025-06-03 22:46:25,658 - CALIOP_Processor - INFO - Night results: Total=171, InRegion=0, Valid=0
+2025-06-03 22:46:25,658 - CALIOP_Processor - INFO - 
+================================================================================
+2025-06-03 22:46:25,658 - CALIOP_Processor - INFO - Processing 2007-02-03
+2025-06-03 22:46:25,658 - CALIOP_Processor - INFO - ================================================================================
+2025-06-03 22:46:25,658 - CALIOP_Processor - INFO - Searching for files with pattern: /data2/jjxiong/CAL_L2_AP_4.51_110_120_35_45/CAL_LID_L2_05kmAPro-Standard-V4-51.2007-02-03*D_Subset.hdf
+2025-06-03 22:46:25,663 - CALIOP_Processor - INFO - Found 1 files for 2007-02-03 type D
+2025-06-03 22:46:25,663 - CALIOP_Processor - INFO - Processing file: /data2/jjxiong/CAL_L2_AP_4.51_110_120_35_45/CAL_LID_L2_05kmAPro-Standard-V4-51.2007-02-03T05-12-22ZD_Subset.hdf
+2025-06-03 22:46:25,667 - CALIOP_Processor - INFO - Total profiles: 161, In region: 0
+2025-06-03 22:46:25,714 - CALIOP_Processor - ERROR - Error processing /data2/jjxiong/CAL_L2_AP_4.51_110_120_35_45/CAL_LID_L2_05kmAPro-Standard-V4-51.2007-02-03T05-12-22ZD_Subset.hdf: select: non-existent dataset
+2025-06-03 22:46:25,714 - CALIOP_Processor - INFO - Valid profiles for 2007-02-03 D: 0, Valid points: 0
+2025-06-03 22:46:25,714 - CALIOP_Processor - INFO - Searching for files with pattern: /data2/jjxiong/CAL_L2_AP_4.51_110_120_35_45/CAL_LID_L2_05kmAPro-Standard-V4-51.2007-02-03*N_Subset.hdf
+2025-06-03 22:46:25,720 - CALIOP_Processor - WARNING - No files found for 2007-02-03 and type N
+2025-06-03 22:46:25,727 - CALIOP_Processor - INFO - Day results: Total=161, InRegion=0, Valid=0
+2025-06-03 22:46:25,727 - CALIOP_Processor - INFO - Night results: Total=0, InRegion=0, Valid=0
+2025-06-03 22:46:25,727 - CALIOP_Processor - INFO - 
+================================================================================
+2025-06-03 22:46:25,727 - CALIOP_Processor - INFO - Processing 2007-02-04
+2025-06-03 22:46:25,727 - CALIOP_Processor - INFO - ================================================================================
+2025-06-03 22:46:25,727 - CALIOP_Processor - INFO - Searching for files with pattern: /data2/jjxiong/CAL_L2_AP_4.51_110_120_35_45/CAL_LID_L2_05kmAPro-Standard-V4-51.2007-02-04*D_Subset.hdf
+2025-06-03 22:46:25,733 - CALIOP_Processor - WARNING - No files found for 2007-02-04 and type D
+2025-06-03 22:46:25,738 - CALIOP_Processor - INFO - Searching for files with pattern: /data2/jjxiong/CAL_L2_AP_4.51_110_120_35_45/CAL_LID_L2_05kmAPro-Standard-V4-51.2007-02-04*N_Subset.hdf
+2025-06-03 22:46:25,744 - CALIOP_Processor - INFO - Found 1 files for 2007-02-04 type N
+2025-06-03 22:46:25,744 - CALIOP_Processor - INFO - Processing file: /data2/jjxiong/CAL_L2_AP_4.51_110_120_35_45/CAL_LID_L2_05kmAPro-Standard-V4-51.2007-02-04T18-20-27ZN_Subset.hdf
+2025-06-03 22:46:25,749 - CALIOP_Processor - INFO - Total profiles: 225, In region: 14
+2025-06-03 22:46:25,811 - CALIOP_Processor - ERROR - Error processing /data2/jjxiong/CAL_L2_AP_4.51_110_120_35_45/CAL_LID_L2_05kmAPro-Standard-V4-51.2007-02-04T18-20-27ZN_Subset.hdf: select: non-existent dataset
+2025-06-03 22:46:25,812 - CALIOP_Processor - INFO - Valid profiles for 2007-02-04 N: 0, Valid points: 0
+2025-06-03 22:46:25,814 - CALIOP_Processor - INFO - Day results: Total=0, InRegion=0, Valid=0
+2025-06-03 22:46:25,814 - CALIOP_Processor - INFO - Night results: Total=225, InRegion=14, Valid=0
+2025-06-03 22:46:25,814 - CALIOP_Processor - INFO - 
+================================================================================
+2025-06-03 22:46:25,814 - CALIOP_Processor - INFO - Processing 2007-02-05
+2025-06-03 22:46:25,814 - CALIOP_Processor - INFO - ================================================================================
+2025-06-03 22:46:25,814 - CALIOP_Processor - INFO - Searching for files with pattern: /data2/jjxiong/CAL_L2_AP_4.51_110_120_35_45/CAL_LID_L2_05kmAPro-Standard-V4-51.2007-02-05*D_Subset.hdf
+2025-06-03 22:46:25,820 - CALIOP_Processor - INFO - Found 1 files for 2007-02-05 type D
+2025-06-03 22:46:25,820 - CALIOP_Processor - INFO - Processing file: /data2/jjxiong/CAL_L2_AP_4.51_110_120_35_45/CAL_LID_L2_05kmAPro-Standard-V4-51.2007-02-05T05-00-13ZD_Subset.hdf
+2025-06-03 22:46:25,825 - CALIOP_Processor - INFO - Total profiles: 225, In region: 74
+2025-06-03 22:46:25,888 - CALIOP_Processor - ERROR - Error processing /data2/jjxiong/CAL_L2_AP_4.51_110_120_35_45/CAL_LID_L2_05kmAPro-Standard-V4-51.2007-02-05T05-00-13ZD_Subset.hdf: select: non-existent dataset
+2025-06-03 22:46:25,888 - CALIOP_Processor - INFO - Valid profiles for 2007-02-05 D: 0, Valid points: 0
+2025-06-03 22:46:25,888 - CALIOP_Processor - INFO - Searching for files with pattern: /data2/jjxiong/CAL_L2_AP_4.51_110_120_35_45/CAL_LID_L2_05kmAPro-Standard-V4-51.2007-02-05*N_Subset.hdf
+2025-06-03 22:46:25,894 - CALIOP_Processor - WARNING - No files found for 2007-02-05 and type N
+2025-06-03 22:46:25,911 - CALIOP_Processor - INFO - Day results: Total=225, InRegion=74, Valid=0
+2025-06-03 22:46:25,911 - CALIOP_Processor - INFO - Night results: Total=0, InRegion=0, Valid=0
+2025-06-03 22:46:25,911 - CALIOP_Processor - INFO - 
+================================================================================
+2025-06-03 22:46:25,911 - CALIOP_Processor - INFO - Processing 2007-02-06
+2025-06-03 22:46:25,911 - CALIOP_Processor - INFO - ================================================================================
+2025-06-03 22:46:25,911 - CALIOP_Processor - INFO - Searching for files with pattern: /data2/jjxiong/CAL_L2_AP_4.51_110_120_35_45/CAL_LID_L2_05kmAPro-Standard-V4-51.2007-02-06*D_Subset.hdf
+2025-06-03 22:46:25,917 - CALIOP_Processor - WARNING - No files found for 2007-02-06 and type D
+2025-06-03 22:46:25,922 - CALIOP_Processor - INFO - Searching for files with pattern: /data2/jjxiong/CAL_L2_AP_4.51_110_120_35_45/CAL_LID_L2_05kmAPro-Standard-V4-51.2007-02-06*N_Subset.hdf
+2025-06-03 22:46:25,928 - CALIOP_Processor - INFO - Found 1 files for 2007-02-06 type N
+2025-06-03 22:46:25,928 - CALIOP_Processor - INFO - Processing file: /data2/jjxiong/CAL_L2_AP_4.51_110_120_35_45/CAL_LID_L2_05kmAPro-Standard-V4-51.2007-02-06T18-08-18ZN_Subset.hdf
+2025-06-03 22:46:25,933 - CALIOP_Processor - INFO - Total profiles: 225, In region: 113
+2025-06-03 22:46:25,995 - CALIOP_Processor - ERROR - Error processing /data2/jjxiong/CAL_L2_AP_4.51_110_120_35_45/CAL_LID_L2_05kmAPro-Standard-V4-51.2007-02-06T18-08-18ZN_Subset.hdf: select: non-existent dataset
+2025-06-03 22:46:25,996 - CALIOP_Processor - INFO - Valid profiles for 2007-02-06 N: 0, Valid points: 0
+2025-06-03 22:46:25,997 - CALIOP_Processor - INFO - Day results: Total=0, InRegion=0, Valid=0
+2025-06-03 22:46:25,997 - CALIOP_Processor - INFO - Night results: Total=225, InRegion=113, Valid=0
+2025-06-03 22:46:25,997 - CALIOP_Processor - INFO - 
+================================================================================
+2025-06-03 22:46:25,997 - CALIOP_Processor - INFO - Processing 2007-02-07
+2025-06-03 22:46:25,997 - CALIOP_Processor - INFO - ================================================================================
+2025-06-03 22:46:25,997 - CALIOP_Processor - INFO - Searching for files with pattern: /data2/jjxiong/CAL_L2_AP_4.51_110_120_35_45/CAL_LID_L2_05kmAPro-Standard-V4-51.2007-02-07*D_Subset.hdf
+2025-06-03 22:46:26,003 - CALIOP_Processor - INFO - Found 1 files for 2007-02-07 type D
+2025-06-03 22:46:26,003 - CALIOP_Processor - INFO - Processing file: /data2/jjxiong/CAL_L2_AP_4.51_110_120_35_45/CAL_LID_L2_05kmAPro-Standard-V4-51.2007-02-07T04-48-05ZD_Subset.hdf
+2025-06-03 22:46:26,008 - CALIOP_Processor - INFO - Total profiles: 225, In region: 113
+2025-06-03 22:46:26,072 - CALIOP_Processor - ERROR - Error processing /data2/jjxiong/CAL_L2_AP_4.51_110_120_35_45/CAL_LID_L2_05kmAPro-Standard-V4-51.2007-02-07T04-48-05ZD_Subset.hdf: select: non-existent dataset
+2025-06-03 22:46:26,072 - CALIOP_Processor - INFO - Valid profiles for 2007-02-07 D: 0, Valid points: 0
+2025-06-03 22:46:26,073 - CALIOP_Processor - INFO - Searching for files with pattern: /data2/jjxiong/CAL_L2_AP_4.51_110_120_35_45/CAL_LID_L2_05kmAPro-Standard-V4-51.2007-02-07*N_Subset.hdf
+2025-06-03 22:46:26,079 - CALIOP_Processor - WARNING - No files found for 2007-02-07 and type N
+2025-06-03 22:46:26,089 - CALIOP_Processor - INFO - Day results: Total=225, InRegion=113, Valid=0
+2025-06-03 22:46:26,089 - CALIOP_Processor - INFO - Night results: Total=0, InRegion=0, Valid=0
+2025-06-03 22:46:26,089 - CALIOP_Processor - INFO - 
+================================================================================
+2025-06-03 22:46:26,089 - CALIOP_Processor - INFO - Processing 2007-02-08
+2025-06-03 22:46:26,089 - CALIOP_Processor - INFO - ================================================================================
+2025-06-03 22:46:26,089 - CALIOP_Processor - INFO - Searching for files with pattern: /data2/jjxiong/CAL_L2_AP_4.51_110_120_35_45/CAL_LID_L2_05kmAPro-Standard-V4-51.2007-02-08*D_Subset.hdf
+2025-06-03 22:46:26,095 - CALIOP_Processor - WARNING - No files found for 2007-02-08 and type D
+2025-06-03 22:46:26,100 - CALIOP_Processor - INFO - Searching for files with pattern: /data2/jjxiong/CAL_L2_AP_4.51_110_120_35_45/CAL_LID_L2_05kmAPro-Standard-V4-51.2007-02-08*N_Subset.hdf
+2025-06-03 22:46:26,106 - CALIOP_Processor - INFO - Found 1 files for 2007-02-08 type N
+2025-06-03 22:46:26,106 - CALIOP_Processor - INFO - Processing file: /data2/jjxiong/CAL_L2_AP_4.51_110_120_35_45/CAL_LID_L2_05kmAPro-Standard-V4-51.2007-02-08T17-56-09ZN_Subset.hdf
+2025-06-03 22:46:26,110 - CALIOP_Processor - INFO - Total profiles: 108, In region: 12
+2025-06-03 22:46:26,144 - CALIOP_Processor - ERROR - Error processing /data2/jjxiong/CAL_L2_AP_4.51_110_120_35_45/CAL_LID_L2_05kmAPro-Standard-V4-51.2007-02-08T17-56-09ZN_Subset.hdf: select: non-existent dataset
+2025-06-03 22:46:26,144 - CALIOP_Processor - INFO - Valid profiles for 2007-02-08 N: 0, Valid points: 0
+2025-06-03 22:46:26,148 - CALIOP_Processor - INFO - Day results: Total=0, InRegion=0, Valid=0
+2025-06-03 22:46:26,148 - CALIOP_Processor - INFO - Night results: Total=108, InRegion=12, Valid=0
+2025-06-03 22:46:26,148 - CALIOP_Processor - INFO - 
+================================================================================
+2025-06-03 22:46:26,148 - CALIOP_Processor - INFO - Processing 2007-02-09
+2025-06-03 22:46:26,148 - CALIOP_Processor - INFO - ================================================================================
+2025-06-03 22:46:26,148 - CALIOP_Processor - INFO - Searching for files with pattern: /data2/jjxiong/CAL_L2_AP_4.51_110_120_35_45/CAL_LID_L2_05kmAPro-Standard-V4-51.2007-02-09*D_Subset.hdf
+2025-06-03 22:46:26,153 - CALIOP_Processor - INFO - Found 1 files for 2007-02-09 type D
+2025-06-03 22:46:26,153 - CALIOP_Processor - INFO - Processing file: /data2/jjxiong/CAL_L2_AP_4.51_110_120_35_45/CAL_LID_L2_05kmAPro-Standard-V4-51.2007-02-09T04-35-56ZD_Subset.hdf
+2025-06-03 22:46:26,157 - CALIOP_Processor - INFO - Total profiles: 115, In region: 0

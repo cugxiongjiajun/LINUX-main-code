@@ -124,6 +124,6 @@ if __name__=="__main__":
     year=2012
     mon=7
     day=2
-    input_path="/data3/jjxiong/WRF-Chem/WRF-3.9/run-03/"
+    input_path="/data3/jjxiong/WRF-Chem/WRF-3.9/run-33/"
     output_path="/data2/jjxiong/WRF_postprocessing/WRF_resample/"
     save_EC_AGL_resample(year,mon,day,input_path,output_path)

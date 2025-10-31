@@ -356,6 +356,7 @@ def sat_model_sample(mod_coord_dict,mod_TAI93,CAD,QC_flag,ECU,AVD,mod_altitude,s
     out_dict["sat_level"]=sat_alititude[190:][::-1]
     #out_dict["altitude"]=mod_grid_al
     # out_dict["box_height"]=mod_grid_bh
+
     print("resample over!!!")
     print(c_d,c_n)
     return out_dict
@@ -389,6 +390,7 @@ def save_sat_model_resample_new(filename, data_dict):
     box_height[...]=np.transpose(data_dict["box_height"],[2,0,1])
     lon[...]=data_dict["lon"]
     lat[...]=data_dict['lat']
+    
     newfile.close()
 
 

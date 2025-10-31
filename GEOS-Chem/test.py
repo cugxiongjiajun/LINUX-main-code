@@ -1,6 +1,18 @@
-import PseudoNetCDF as pnc
+import netCDF4 as nc
+import numpy as np
 
-input_path = "/home/whdong/GCADJ_v35n_GEMS/runs/OptData/"
-input_file = "gctm.gdt.01"
-gcfile = pnc.pncopen(input_path + input_file,format='bpch')
-print(gcfile)
+f = nc.Dataset('/data2/jjxiong/GC/resample-v/resample_v_model_2019_1_22.nc')
+
+
+x = f.variables["EC_model"][:]
+x = np.array(x)
+
+print(x[:,15,15])
+
+
+# 假设 array 是您的数组
+non_nan_count = np.sum(~np.isnan(x))
+
+print(f"数组中非 NaN 值的个数: {non_nan_count}")
+print(f"数组总元素数: {x.size}")
+print(f"NaN 值的个数: {np.sum(np.isnan(x))}")

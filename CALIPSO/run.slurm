@@ -5,4 +5,4 @@
 #SBATCH -p ALL
 #SBATCH --mail-type=END
 #SBATCH --mail-user=2361657963@qq.com
-srun python test2.py
+python CAL_L2_AP_4.51.py

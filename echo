@@ -1,0 +1,2 @@
+export DISPLAY="localhost:19.0"
+echo $DISPLAY

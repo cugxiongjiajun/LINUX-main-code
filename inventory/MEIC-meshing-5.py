@@ -74,34 +74,68 @@ def save_MEIC_meshing_5(ent_dir,out_dir,year,mon):
     f.variables['lat'][:] = lat
     f.variables['time'][:] = 0
 
-    for i, j in zip(['*BC*', '*CO[!2]*', '*CO2*', '*NH3*', '*NOx*', '*[!V]OC*', '*PM2.5*', '*VOC*', '*ALD*',
+    for i, j in zip(['*BC*', '*CO[!2]*', '*CO2*', '*NH3*', '*NOx*', '*[!V]OC*', '*ALD*',
                     '*CSL*', '*ETH*', '*GLY*', '*HC3*', '*HC5*', '*HC8*', '*HCHO*',
                     '*ISO*', '*KET*', '*MACR*', '*MGLY*', '*MVK*', '*NR*', '*NVOL*',
-                    '*OL2*', '*OLI*', '*OLT*', '*ORA1*', '*ORA2*', '*TOL*', '*XYL*', '*SO2*', '*PMcoarse*', ]
-                    ['BC', 'CO', 'CO2', 'NH3', 'NOx', 'OC', 'PM2.5','PM10', 'VOC', 'ALD',
+                    '*OL2*', '*OLI*', '*OLT*', '*ORA1*', '*ORA2*', '*TOL*', '*XYL*', '*SO2*', '*VOC*','*PM25*','*PM10*', ],
+                    ['BC', 'CO', 'CO2', 'NH3', 'NOx', 'OC', 'ALD',
                     'CSL', 'ETH', 'GLY', 'HC3', 'HC5', 'HC8', 'HCHO',
                     'ISO', 'KET', 'MACR', 'MGLY', 'MVK', 'NR','NVOL',
-                    'OL2', 'OLI', 'OLT', 'ORA1', 'ORA2', 'TOL', 'XYL', 'SO2', 'PMcoarse', ]):
+                    'OL2', 'OLI', 'OLT', 'ORA1', 'ORA2', 'TOL', 'XYL', 'SO2', 'VOC','PM25','PM10',  ]):
         # new:2016_1_agriculture_BC.nc
         # old:2016_01__agriculture__BC.nc
         try:
-            fn_act = glob.glob(ent_dir+'/*_agr*_' +j+".nc" )[0]
-            fn_idt = glob.glob(ent_dir+'/*_ind*_' +j+".nc" )[0]
-            fn_pwr = glob.glob(ent_dir+'/*_pow*_' +j+".nc" )[0]
-            fn_rdt = glob.glob(ent_dir+'/*_res*_' +j+".nc" )[0]
-            fn_tpt = glob.glob(ent_dir+'/*_tra*_' +j+".nc" )[0]
-        except:
-            fn_act = glob.glob(ent_dir+"/*_agr*_PM25.nc" )[0]   # 新旧文件一个是pm2.5一个是pm25
-            fn_idt = glob.glob(ent_dir+"/*_ind*_PM25.nc" )[0]
-            fn_pwr = glob.glob(ent_dir+"/*_pow*_PM25.nc" )[0]
-            fn_rdt = glob.glob(ent_dir+"/*_res*_PM25.nc" )[0]
-            fn_tpt = glob.glob(ent_dir+"/*_tra*_PM25.nc" )[0]
+            # 获取文件路径
+            fn_act = glob.glob(ent_dir+'/*_agr*_' + j + ".nc")
+            fn_idt = glob.glob(ent_dir+'/*_ind*_' + j + ".nc")
+            fn_pwr = glob.glob(ent_dir+'/*_pow*_' + j + ".nc")
+            fn_rdt = glob.glob(ent_dir+'/*_res*_' + j + ".nc")
+            fn_tpt = glob.glob(ent_dir+'/*_tra*_' + j + ".nc")
 
-        f_act = Nio.open_file(fn_act)
-        f_idt = Nio.open_file(fn_idt)
-        f_pwr = Nio.open_file(fn_pwr)
-        f_rdt = Nio.open_file(fn_rdt)
-        f_tpt = Nio.open_file(fn_tpt)
+            # 如果返回的文件列表为空，手动抛出异常
+            if not fn_act or not fn_idt or not fn_pwr or not fn_rdt or not fn_tpt:
+                raise ValueError(f"Some files for {j} are missing or could not be found.")
+
+            # 打开文件
+            f_act = Nio.open_file(fn_act[0])
+            f_idt = Nio.open_file(fn_idt[0])
+            f_pwr = Nio.open_file(fn_pwr[0])
+            f_rdt = Nio.open_file(fn_rdt[0])
+            f_tpt = Nio.open_file(fn_tpt[0])
+
+        except Exception as e:
+            print(f"Error processing {j}: {e}")
+            # 处理错误时给定默认文件名
+            fn_act = glob.glob(ent_dir+"/*_agr*_PM25.nc")
+            fn_idt = glob.glob(ent_dir+"/*_ind*_PM25.nc")
+            fn_pwr = glob.glob(ent_dir+"/*_pow*_PM25.nc")
+            fn_rdt = glob.glob(ent_dir+"/*_res*_PM25.nc")
+            fn_tpt = glob.glob(ent_dir+"/*_tra*_PM25.nc")
+
+            if fn_act:
+                f_act = Nio.open_file(fn_act[0])
+            else:
+                print(f"Error: No matching file for fn_act with PM25.")
+
+            if fn_idt:
+                f_idt = Nio.open_file(fn_idt[0])
+            else:
+                print(f"Error: No matching file for fn_idt with PM25.")
+
+            if fn_pwr:
+                f_pwr = Nio.open_file(fn_pwr[0])
+            else:
+                print(f"Error: No matching file for fn_pwr with PM25.")
+
+            if fn_rdt:
+                f_rdt = Nio.open_file(fn_rdt[0])
+            else:
+                print(f"Error: No matching file for fn_rdt with PM25.")
+
+            if fn_tpt:
+                f_tpt = Nio.open_file(fn_tpt[0])
+            else:
+                print(f"Error: No matching file for fn_tpt with PM25.")
 
         act = f_act.variables['z'][:].reshape((200, 320),)[::-1]
         act = np.where(act > 0.0, act*1, 0.0)
@@ -132,7 +166,7 @@ def save_MEIC_meshing_5(ent_dir,out_dir,year,mon):
 
 
 if __name__=="__main__":
-    for year in [2012,2017,2020]:
+    for year in [2010,2011,2012,2013,2014,2015,2016,2017,2018,2019,2020]:
         for mon in range(1,13):
             d = datetime.strptime("%s%s"%(year,mon), "%Y%m").date()
             b = str(d)

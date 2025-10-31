@@ -13,6 +13,7 @@ from datetime import datetime
 import matplotlib.pyplot as plt
 from matplotlib.cm import ScalarMappable
 from matplotlib.colors import LinearSegmentedColormap, Normalize, BoundaryNorm
+#import cnmaps
 
 # ------------------------------------
 
@@ -20,10 +21,10 @@ def read_MEIC_data(inputpath,year,mon):
     d = datetime.strptime("%s%s"%(year,mon), "%Y%m").date()
     b = str(d)
     c = b.split('-')
-    filename = f'MEIC-{year}-{mon}-05.nc'
+    filename = f'MEIC-{c[0]}-{c[1]}.nc'
     data = nc.Dataset(inputpath + filename)
-    lon = data['lon'][:]
-    lat = data['lat'][:]
+    lon = data['lon'][:][0]
+    lat = data['lat'][:][0]
     time = data['time'][:]
     bc = data['BC'][:]
     co = data['CO'][:]
@@ -33,10 +34,10 @@ def read_MEIC_data(inputpath,year,mon):
     oc = data['OC'][:]
     pm25 = data['PM2.5'][:]
     pm10 = data['PM10'][:]
-    pmcoarse = data['PMcoarse'][:]
+    voc = data['VOC'][:]
     so2 = data['SO2'][:]
 
-    return lon,lat,bc,co,co2,nh3,nox,oc,pm25,pm10,pmcoarse,so2
+    return lon,lat,bc,co,co2,nh3,nox,oc,pm25,pm10,voc,so2
 
 def read_CEDS_data(inputpath,year,mon):
     d = datetime.strptime("%s%s"%(year,mon), "%Y%m").date()
@@ -58,7 +59,8 @@ def read_CEDS_data(inputpath,year,mon):
     return lon,lat,bc,co,co2,nh3,no,oc,so2
 
 def choose_LL_data(lon,lat,species):
-    range_LL = (114,119,36,41)
+    #range_LL = (114,119,36,41)
+    range_LL = (118,124,28,31)
     lon_indices = np.where((lon >= range_LL[0]) & (lon < range_LL[1]))[0]
     lat_indices = np.where((lat >= range_LL[2]) & (lat < range_LL[3]))[0]
     species_ll = species[lat_indices[:,np.newaxis], lon_indices]
@@ -67,14 +69,17 @@ def choose_LL_data(lon,lat,species):
 
 
 if __name__=="__main__":
-    inputpath_MEIC = '/data2/jjxiong/MEIC_revise/'
-    inputpath_CEDS = '/data2/jjxiong/CEDS_revise/'
-    year = 2012
+    year = 2020
     year1 = 2020
     mon = 7
-    lonM,latM,bcM,coM,co2M,nh3M,noxM,ocM,pm25M,pm10M,pmcoarseM,so2M = read_MEIC_data(inputpath_MEIC,year,mon)
+    d = datetime.strptime("%s%s"%(year,mon), "%Y%m").date()
+    b = str(d)
+    c = b.split('-')
+    inputpath_MEIC = f'/data/jjxiong/MEIC/{c[0]}{c[1]}/'
+    inputpath_CEDS = '/data2/jjxiong/CEDS_revise/'
+    lonM,latM,bcM,coM,co2M,nh3M,noxM,ocM,pm25M,pm10M,vocM,so2M = read_MEIC_data(inputpath_MEIC,year,mon)
     print(lonM.shape,latM,bcM.shape)
-    lonM1,latM1,bcM1,coM1,co2M1,nh3M1,noxM1,ocM1,pm25M1,pm10M1,pmcoarseM1,so2M1 = read_MEIC_data(inputpath_MEIC,year1,mon)
+    lonM1,latM1,bcM1,coM1,co2M1,nh3M1,noxM1,ocM1,pm25M1,pm10M1,vocM1,so2M1 = read_MEIC_data(inputpath_MEIC,year1,mon)
     #lonC,latC,bcC,coC,co2C,nh3C,noC,ocC,so2C = read_CEDS_data(inputpath_CEDS,year,mon)
     #print(lonC.shape,latC,bcC.shape)
 
@@ -120,13 +125,13 @@ if __name__=="__main__":
     print(pm25_MEIC.shape)
     pm10_MEIC = choose_LL_data(lonM,latM,pm10M)
     print(pm10_MEIC.shape)
-    pmcoarse_MEIC = choose_LL_data(lonM,latM,pmcoarseM)
-    print(pmcoarse_MEIC.shape)
+    voc_MEIC = choose_LL_data(lonM,latM,vocM)
+    print(voc_MEIC.shape)
 
     nox_MEIC1 = choose_LL_data(lonM1,latM1,noxM1)
     pm25_MEIC1 = choose_LL_data(lonM1,latM1,pm25M1)
     pm10_MEIC1 = choose_LL_data(lonM1,latM1,pm10M1)
-    pmcoarse_MEIC1 = choose_LL_data(lonM1,latM1,pmcoarseM1)
+    voc_MEIC1 = choose_LL_data(lonM1,latM1,vocM1)
     #no_CEDS = choose_LL_data(lonC,latC,noC)
     #print(no_CEDS.shape)
 
@@ -218,9 +223,9 @@ if __name__=="__main__":
     nox_2020_2012 = nox_MEIC1 - nox_MEIC
     pm25_2020_2012 = pm25_MEIC1 - pm25_MEIC
     pm10_2020_2012 = pm10_MEIC1 - pm10_MEIC
-    pmcoarse_2020_2012 = pmcoarse_MEIC1 - pmcoarse_MEIC
+    voc_2020_2012 = voc_MEIC1 - voc_MEIC
 
-    tol_2020_2012 = bc_2020_2012 + oc_2020_2012 + so2_2020_2012 + nh3_2020_2012 + nox_2020_2012 + pm25_2020_2012 + pm10_2020_2012 + pmcoarse_2020_2012
+    tol_2020_2012 = bc_2020_2012 + oc_2020_2012 + so2_2020_2012 + nh3_2020_2012 + nox_2020_2012 + pm25_2020_2012 + pm10_2020_2012 + voc_2020_2012
 
     tol = np.sum(tol_2020_2012)
     so2 = np.sum(so2_2020_2012)
@@ -230,21 +235,24 @@ if __name__=="__main__":
     nox = np.sum(nox_2020_2012)
     pm25 = np.sum(pm25_2020_2012)
     pm10 = np.sum(pm10_2020_2012)
-    pmcoarse = np.sum(pmcoarse_2020_2012)
-    print('tol difference value:',pmcoarse,'ton/month')
+    voc = np.sum(voc_2020_2012)
+    print('tol difference value:',voc,'ton/month')
 
-    vmin = np.min(pmcoarse_2020_2012)
-    vmax = np.max(pmcoarse_2020_2012)
+    vmin = np.min(voc_MEIC)
+    vmax = np.max(voc_MEIC)
     #print(vmin)
     #print(vmax)
 
     cmap = plt.get_cmap('RdBu')
-    colors = [(0,'blue'),((abs(vmin-0)/abs(vmin-vmax)),'white'),(1,'red')]
-    #print(abs(vmin-0)/abs(vmin-vmax))
+    if vmax>0:
+        colors = [(0,'blue'),(vmin/(vmin-vmax),'white'),(1,'red')]
+    else:
+        colors = [(0,'blue'),(1,'white')]
     cmap_custom = LinearSegmentedColormap.from_list('custom_diverging', colors)
+    #print(abs(vmin-0)/abs(vmin-vmax))
 
     fig,ax = plt.subplots(figsize=(10,8))
-    im = ax.imshow(pmcoarse_2020_2012, cmap=cmap_custom, extent=[114, 119, 36, 41], interpolation='nearest') 
+    im = ax.imshow(voc_MEIC, cmap=cmap_custom, extent=[118,124,28,31], interpolation='nearest') 
     
     cbar = fig.colorbar(im, ax=ax, orientation='vertical')
     cbar.set_label('Difference Value (ton/month)')
@@ -257,7 +265,8 @@ if __name__=="__main__":
     
     ax.set_xlabel('lon(degrees_east)')
     ax.set_ylabel('lat(degrees_north)')
-    ax.set_title('(2020-2012)_07_NCP_pmcoarse_0.5° (Unit: ton/month)')
+    #ax.set_title('(2020-2012)_07_NCP_voc_0.5° (Unit: ton/month)')
+    ax.set_title('2020-7-VOC')
   
     #print(nox_2020_2012)
 

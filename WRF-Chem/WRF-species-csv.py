@@ -572,7 +572,7 @@ def save_var_AGL_mon_figure_2(year,mon,input_path,output_path):
 
 
 if __name__=="__main__":
-    input_path="/data3/jjxiong/WRF-Chem/WRF-3.9/run-33/"
+    input_path="/data3/jjxiong/WRF-Chem/WRF-3.9/run-35/"
     output_path="/data2/jjxiong/figure/WRF-Chem/resample_level/run03_var/mon/"
     year = 2017
     mon = 7
@@ -655,60 +655,60 @@ if __name__=="__main__":
         if varname == 'so4_a_mon':
             plt.plot(so4_a_mon,agl)
             df = pd.DataFrame({f'{varname}': so4_a_mon, 'Height': agl})
-            df.to_csv(f'/home/jjxiong/{year}-{mon}-{varname}-CONTROL.csv', index=False)
+            df.to_csv(f'/home/jjxiong/{year}-{mon}-{varname}-MEIC2020.csv', index=False)
         
         if varname == 'no3_a_mon':
             df = pd.DataFrame({f'{varname}': no3_a_mon, 'Height': agl})
-            df.to_csv(f'/home/jjxiong/{year}-{mon}-{varname}-CONTROL.csv', index=False)
+            df.to_csv(f'/home/jjxiong/{year}-{mon}-{varname}-MEIC2020.csv', index=False)
         
         if varname == 'cl_a_mon':
             df = pd.DataFrame({f'{varname}': cl_a_mon, 'Height': agl})
-            df.to_csv(f'/home/jjxiong/{year}-{mon}-{varname}-CONTROL.csv', index=False)
+            df.to_csv(f'/home/jjxiong/{year}-{mon}-{varname}-MEIC2020.csv', index=False)
 
         if varname == 'nh4_a_mon':
             
             df = pd.DataFrame({f'{varname}': nh4_a_mon, 'Height': agl})
-            df.to_csv(f'/home/jjxiong/{year}-{mon}-{varname}-CONTROL.csv', index=False)
+            df.to_csv(f'/home/jjxiong/{year}-{mon}-{varname}-MEIC2020.csv', index=False)
 
         if varname == 'na_a_mon':
             
             df = pd.DataFrame({f'{varname}': na_a_mon, 'Height': agl})
-            df.to_csv(f'/home/jjxiong/{year}-{mon}-{varname}-CONTROL.csv', index=False)
+            df.to_csv(f'/home/jjxiong/{year}-{mon}-{varname}-MEIC2020.csv', index=False)
 
         if varname == 'oin_a_mon':
             
             df = pd.DataFrame({f'{varname}': oin_a_mon, 'Height': agl})
-            df.to_csv(f'/home/jjxiong/{year}-{mon}-{varname}-CONTROL.csv', index=False)
+            df.to_csv(f'/home/jjxiong/{year}-{mon}-{varname}-MEIC2020.csv', index=False)
 
         if varname == 'oc_a_mon':
             
             df = pd.DataFrame({f'{varname}': oc_a_mon, 'Height': agl})
-            df.to_csv(f'/home/jjxiong/{year}-{mon}-{varname}-CONTROL.csv', index=False)
+            df.to_csv(f'/home/jjxiong/{year}-{mon}-{varname}-MEIC2020.csv', index=False)
 
         if varname == 'bc_a_mon':
             
             df = pd.DataFrame({f'{varname}': bc_a_mon, 'Height': agl})
-            df.to_csv(f'/home/jjxiong/{year}-{mon}-{varname}-CONTROL.csv', index=False)
+            df.to_csv(f'/home/jjxiong/{year}-{mon}-{varname}-MEIC2020.csv', index=False)
 
         if varname == 'hysw_a_mon':
             
             df = pd.DataFrame({f'{varname}': hysw_a_mon, 'Height': agl})
-            df.to_csv(f'/home/jjxiong/{year}-{mon}-{varname}-CONTROL.csv', index=False)
+            df.to_csv(f'/home/jjxiong/{year}-{mon}-{varname}-MEIC2020.csv', index=False)
 
         if varname == 'water_a_mon':
             
             df = pd.DataFrame({f'{varname}': water_a_mon, 'Height': agl})
-            df.to_csv(f'/home/jjxiong/{year}-{mon}-{varname}-CONTROL.csv', index=False)
+            df.to_csv(f'/home/jjxiong/{year}-{mon}-{varname}-MEIC2020.csv', index=False)
         
         if varname == 'num_a_mon':
             
             df = pd.DataFrame({f'{varname}': num_a_mon, 'Height': agl})
-            df.to_csv(f'/home/jjxiong/{year}-{mon}-{varname}-CONTROL.csv', index=False)
+            df.to_csv(f'/home/jjxiong/{year}-{mon}-{varname}-MEIC2020.csv', index=False)
         
         if varname == 'pm25_mon':
             df = pd.DataFrame({f'{varname}': pm25_mon, 'Height': agl})
-            df.to_csv(f'/home/jjxiong/{year}-{mon}-{varname}-CONTROL.csv', index=False)
+            df.to_csv(f'/home/jjxiong/{year}-{mon}-{varname}-MEIC2020.csv', index=False)
         
         if varname == 'pm10_mon':
             df = pd.DataFrame({f'{varname}': pm10_mon, 'Height': agl})
-            df.to_csv(f'/home/jjxiong/{year}-{mon}-{varname}-CONTROL.csv', index=False)
+            df.to_csv(f'/home/jjxiong/{year}-{mon}-{varname}-MEIC2020.csv', index=False)

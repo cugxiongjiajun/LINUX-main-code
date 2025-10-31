@@ -10,13 +10,14 @@ import numpy as np
 import glob
 from pyhdf.SD import SD
 from netCDF4 import Dataset
+import netCDF4 as nc
 from datetime import datetime
 import sat_model_sample as sms
 def read_model_day(year,mon,day,t):
     d = datetime.strptime(f"{year}-{mon}-{day}", "%Y-%m-%d").date()
     b = str(d)
     c = b.split('-')
-    path="/data/xiaodong/Geos-Chem-RunDir/2019_fullchem_merra2_225_47/OutputDir/"
+    path="/data2/xiaodong/data_xiaodong/xiaodong/Geos-Chem-RunDir/2019_fullchem_merra2_225_47/OutputDir/"
     filename=f"GEOSChem.Aerosols.{c[0]}{c[1]}{c[2]}_0000z.nc4"
     filename_met = f"GEOSChem.StateMet.{c[0]}{c[1]}{c[2]}_0000z.nc4"
     data = []
@@ -48,10 +49,10 @@ def seconds_from_1993(date):
     seconds = (end_time1 - start_time1).total_seconds()
     return seconds
 def read_calipso_l2_day(year,mon,day,t):
-    d = datetime.strptime(f"{year}-{mon}-{day}", "%Y-%m-%d").date()
+    d = datetime.strptime("%s%s%s"%(year,mon,day), "%Y%m%d").date()
     b = str(d)
     c = b.split('-')
-    filelist = glob.glob(f"/data2/jjxiong/CAL_L2_AP_4.2/CAL_LID_L2_05kmAPro-Standard-V4-20.{c[0]}-{c[1]}-{c[2]}*{t}.hdf")
+    filelist = glob.glob(f"/data2/xiaodong/data_xiaodong/xiaodong/calipsofile/CAL_LID_L2_05kmAPro-Standard-V4-20.{c[0]}-{c[1]}-{c[2]}*{t}.hdf")
     lon=np.array([])
     lat=np.array([])
     time=np.array([])
@@ -63,46 +64,45 @@ def read_calipso_l2_day(year,mon,day,t):
     AVD=None
     CAD=None
     CF=None
-    #Extinction_Coefficient_Uncertainty_532  CAD_Score    Extinction_QC_Flag_532    Atmospheric_Volume_Description
     for filename in filelist:
-        data=SD(filename)
-        lon=np.hstack((lon,np.array(data.select("Longitude").get())[:,1]))
-        lat = np.hstack((lat, np.array(data.select("Latitude").get())[:,1]))
-        time = np.hstack((time, np.array(data.select("Profile_Time").get())[:,1]))
-        surface_altitude=np.hstack((surface_altitude, np.array(data.select("Surface_Elevation_Statistics").get())[:,2]))
+        data=nc.Dataset(filename)
+        lon=np.hstack((lon,np.array(data.variables["Longitude"][:])[:,1]))
+        lat = np.hstack((lat, np.array(data.variables["Latitude"][:])[:,1]))
+        time = np.hstack((time, np.array(data.variables["Profile_Time"][:])[:,1]))
+        surface_altitude=np.hstack((surface_altitude, np.array(data.variables["Surface_Elevation_Statistics"][:])[:,2]))
 
         if CF is None:
-            CF=np.array(data.select("Cloud_Layer_Fraction").get())
+            CF=np.array(data.variables["Cloud_Layer_Fraction"][:])
         else:
-            CF = np.vstack((CF, np.array(data.select("Cloud_Layer_Fraction").get())))
+            CF = np.vstack((CF, np.array(data.variables["Cloud_Layer_Fraction"][:])))
         if EC is None:
-            EC=np.array(data.select("Extinction_Coefficient_532").get())
+            EC=np.array(data.variables["Extinction_Coefficient_532"][:])
         else:
-            EC = np.vstack((EC, np.array(data.select("Extinction_Coefficient_532").get())))
+            EC = np.vstack((EC, np.array(data.variables["Extinction_Coefficient_532"][:])))
         if ECU is None:
-            ECU=np.array(data.select("Extinction_Coefficient_Uncertainty_532").get())
+            ECU=np.array(data.variables["Extinction_Coefficient_Uncertainty_532"][:])
         else:
-            ECU = np.vstack((ECU, np.array(data.select("Extinction_Coefficient_Uncertainty_532").get())))
+            ECU = np.vstack((ECU, np.array(data.variables["Extinction_Coefficient_Uncertainty_532"][:])))
         if EQF is None:
-            EQF=np.array(data.select("Extinction_QC_Flag_532").get()[:,:,0])
+            EQF=np.array(data.variables["Extinction_QC_Flag_532"][:][:,:,0])
         else:
-            EQF = np.vstack((EQF, np.array(data.select("Extinction_QC_Flag_532").get()[:,:,0])))
+            EQF = np.vstack((EQF, np.array(data.variables["Extinction_QC_Flag_532"][:][:,:,0])))
         if AVD is None:
-             AVD=np.array(data.select("Atmospheric_Volume_Description").get()[:,:,0])
+             AVD=np.array(data.variables["Atmospheric_Volume_Description"][:][:,:,0])
         else:
-             AVD = np.vstack((AVD, np.array(data.select("Atmospheric_Volume_Description").get()[:,:,0])))
+             AVD = np.vstack((AVD, np.array(data.variables["Atmospheric_Volume_Description"][:][:,:,0])))
         if CAD is None:
-            CAD=np.array(data.select("CAD_Score").get()[:,:,0])
+            CAD=np.array(data.variables["CAD_Score"][:][:,:,0])
         else:
-            CAD = np.vstack((CAD, np.array(data.select("CAD_Score").get()[:,:,0])))
+            CAD = np.vstack((CAD, np.array(data.variables["CAD_Score"][:][:,:,0])))
         if T is None:
-            T=np.array(data.select("Temperature").get())
+            T=np.array(data.variables["Temperature"][:])
         else:
-            T = np.vstack((T, np.array(data.select("Temperature").get())))
+            T = np.vstack((T, np.array(data.variables["Temperature"][:])))
 
     return lon,lat,time,EC,ECU,EQF,AVD,CAD,CF,surface_altitude,T
 def sat_model_sample_day(year,mon,day,t):
-    path = "/data/xiaodong/Geos-Chem-RunDir/2019_fullchem_merra2_225_47/OutputDir/"
+    path = "/data2/xiaodong/data_xiaodong/xiaodong/Geos-Chem-RunDir/2019_fullchem_merra2_225_47/OutputDir/"
     d = datetime.strptime(f"{year}-{mon}-{day}", "%Y-%m-%d").date()
     b = str(d)
     c = b.split('-')
@@ -121,7 +121,7 @@ def sat_model_sample_day(year,mon,day,t):
     sat_lon,sat_lat,sat_time,ec,ecu,eqf,avd,cad,cf,surface_altitude,T=read_calipso_l2_day(year,mon,day,ts)
     sat_obs_dict={"ec_obs":ec}
     import pandas as pd
-    sat_altitude = pd.read_csv("calipso_L2_aititude.csv")["aititude"]
+    sat_altitude = pd.read_csv("/home/jjxiong/code/GEOS-Chem/calipso_L2_aititude.csv")["aititude"]
     sat_altitude = np.array(sat_altitude)
     dict=sms.sat_model_sample(mod_coord_dict,mod_TAI93,cad,eqf,ecu,avd,model_edg,sat_altitude,mod_var_dict,sat_lat,sat_lon,sat_time,sat_obs_dict,cf,surface_altitude,T,mod_center,ts)
     return dict
@@ -148,7 +148,8 @@ if __name__=="__main__":
                     data=sat_model_sample_day(year,mon,day,time)
                     filename=f"sat_model_resample_{year}_{mon}_{day}_{t}.nc"
 
-                    sms.save_sat_model_resample_new("/data2/jjxiong/GC/resample/"+filename,data)
+                    sms.save_sat_model_resample_new("/data2/jjxiong/GC/resample/2019_fullchem_merra2_225_47/"+filename,data)
+                    print(filename)
 
                  except:
                      continue

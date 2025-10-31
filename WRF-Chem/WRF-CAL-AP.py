@@ -262,23 +262,10 @@ def get_mon_data(year,mon):
         EC_dict[key]/=counts[key]
     
 
-    print(len(EC_dict))
-
-    start=0.18
-    step=0.06
-    result={}
-    num_keys=int((max(EC_dict.keys())-(start-step/2))/step)+1
-    #print(num_keys)
-    for i in range(num_keys):
-        key=round(start+(step)/2+i*step,2)
-        values=[EC_dict[k] for k in EC_dict if abs(k-key)<step/2]
-        if len(values) == 0:
-            continue
-        avg=sum(values)/len(values)
-        result[key]=avg
+    
 
 
-    return result
+    return EC_dict
 
 def get_sea_data(year,sea):
     EC_dict={}
@@ -485,8 +472,16 @@ def get_AGL_default():
                     ,4.3838644, 4.82306576,5.30329466,5.82674313,6.39463425,7.00653505
                     ,7.65948439,8.34636593,9.05433273,9.76576519,10.45950031,11.11402512
                     ,11.71482468,12.25725651]
+    
+    AGL_default3=[0.196,0.235,\
+                 0.277,0.325,0.377,0.436,0.501,0.573,0.654,0.744,\
+                 0.843,0.954,1.077,1.213,1.364,1.531,1.716,1.921,\
+                 2.147,2.396,2.670,2.972,3.303,3.665,4.062,4.495,\
+                 4.966,5.479,6.035,6.632,7.268,7.934,8.619,9.306,\
+                 9.974,10.606,11.187,11.716]
+    AGL_default3=np.array(AGL_default3)
 
-    return AGL_default
+    return AGL_default3
 
 def read_WF_data(inpath,year,mon,day):
     time = f"{year}-{mon}-{day}"
@@ -495,7 +490,7 @@ def read_WF_data(inpath,year,mon,day):
     c = b.split('-')
     filename=(f"wrfout_d02_{c[0]}-{c[1]}-{c[2]}_12:00:00")
     data = nc.Dataset(inpath + filename , "r")
-    EC550 = to_np(getvar(data,"EXTCOF55",timeidx=ALL_TIMES, method="cat"))
+    EC550 = to_np(getvar(data,"EXTCOF55",timeidx=ALL_TIMES, method="cat"))#[:13,:,:,:]#[13:24,:,:,:]
     height_agl = to_np(getvar(data, "height_agl"))
     lat = to_np(getvar(data, "lat"))
     lon = to_np(getvar(data, "lon")) 
@@ -517,9 +512,9 @@ def read_WF_data(inpath,year,mon,day):
 
     return EC550,height_agl/1000,lat,lon
 
-def choose_LL_data(EC,lat,lon,range=(114,119,36,41)):
-    lat[(lat < range[2]) & (lat > range[3])] = np.nan
-    lon[(lon < range[0]) & (lon > range[1])] = np.nan
+def choose_LL_data(EC,lat,lon,research_range=(114,119,36,41)):
+    lat[(lat < research_range[2]) & (lat > research_range[3])] = np.nan
+    lon[(lon < research_range[0]) & (lon > research_range[1])] = np.nan
     nan_mask = np.isnan(lat) | np.isnan(lon)
     nan_mask_3d = np.repeat(nan_mask[np.newaxis,:,:],EC.shape[0],axis=0)
     #print(nan_mask_3d.shape,EC.shape)
@@ -749,12 +744,16 @@ if __name__=="__main__":
         result=get_mon_data(year,mon)
         data=resample_CAL_L2_1(result,agl)
         x_cal,y_cal = data_processing(data)
+        print(x_cal,y_cal)
         
     
     if datatype==2:
         year=int(input('请输入需要的年份\n'))
         sea=int(input('请输入季节(1,2,3,4分别代表春夏秋冬)'))
         result=get_sea_data(year,sea)
+        data=resample_CAL_L2_1(result,agl)
+        x_cal,y_cal = data_processing(data)
+        print(x_cal,y_cal)
 
     if datatype==3:
         year=int(input('请输入需要的年份\n'))
@@ -773,6 +772,25 @@ if __name__=="__main__":
     if datatype==5:
         result=get_test_data()
 
+    if datatype == 6:
+        x_cal = []
+        for year in [2007,2008,2009,2010,2011,2012,2013,2014,2015,2016,2017,2018,2020,2021,2022]:
+            mon = 1
+            print(year)
+            result=get_mon_data(year,mon)
+            data=resample_CAL_L2_1(result,agl)
+            x_cal_day,y_cal = data_processing(data)
+            x_cal.append(x_cal_day)
+        
+        x_cal = np.stack(x_cal)
+        x_cal = np.nanmean(x_cal,axis = 0)
+        
+
+
+
+
+    year = 2017
+    mon = 7
     #xs_mean=savgol_filter(xs_mean,window_length=11,polyorder=2)
     input_path="/data3/jjxiong/WRF-Chem/WRF-3.9/run-33/"
     
@@ -787,7 +805,7 @@ if __name__=="__main__":
     result = resample_WRFChem_1(data,agl)
     x_wrf,y_wrf = data_processing(result)
 
-    input_path1="/data3/jjxiong/WRF-Chem/WRF-3.9/run-42/"
+    input_path1="/data3/jjxiong/WRF-Chem/WRF-3.9/run-38/"
     
     ec1=[]
     for day in range(1,31):
@@ -800,21 +818,35 @@ if __name__=="__main__":
     result1 = resample_WRFChem_1(data1,agl)
     x_wrf1,y_wrf1 = data_processing(result1)
 
+    input_path2="/data3/jjxiong/WRF-Chem/WRF-3.9/run-36/"
+    
+    ec2=[]
+    for day in range(1,31):
+        EC_day2,AGL2,lat2,lon2=read_WF_data(input_path2,year,mon,day)
+        EC_day2=choose_LL_data(EC_day2,lat2,lon2)
+        ec2.append(EC_day2)
+    ec2=np.stack(ec2)
+    ec2=np.nanmean(ec2,axis=0)
+    data2 = AGL_EC(AGL2,ec2)
+    result2 = resample_WRFChem_1(data2,agl)
+    x_wrf2,y_wrf2 = data_processing(result2)
+
     d = datetime.strptime("%s%s"%(year,mon), "%Y%m").date()
     b = str(d)
     c = b.split('-')
 
 
     fig=plt.figure(figsize=(4,6))
-    plt.plot(x_cal,y_cal,label='CALIOP')
-    plt.plot(x_wrf,y_wrf,label='CONTROL')
-    plt.plot(x_wrf1,y_wrf1,label='LUCC2015')
-    plt.axis([0,1,0,6])
-    plt.xlabel("EC(km-1)")
-    plt.ylabel("Elevation[km]")
+    plt.plot(x_cal,y_cal,label='CALIOP',color='red')
+    plt.plot(x_wrf,y_wrf,color='blue',label='CONTROL(YSU)')
+    plt.plot(x_wrf1,y_wrf1,color='orange',label='MYNN2')
+    plt.plot(x_wrf2,y_wrf2,color='green',label='ACM2')
+    plt.axis([0,0.5,0,6])
+    plt.xlabel(r"EC [km$^{-1}$]", fontsize=11)
+    plt.ylabel("Elevation [km]",fontsize=11)
     if datatype==1:
         #plt.title(f'{year}-{mon}-(114,119,36,41)')
-        plt.title('LUCC2015')
+        plt.title('')
     elif datatype==2:
         plt.title(f'{year}-sea-{sea}-(114,119,36,41)')
     elif datatype==3:
@@ -826,3 +858,6 @@ if __name__=="__main__":
     plt.legend()
     plt.show()
     #plt.savefig('/home/jjxiong/cal_wrf.png')
+
+    #df = pd.DataFrame({'R': x_cal, 'H': y_cal})
+    #df.to_csv(f'/home/jjxiong/CAL_cluster_all_spring.csv', index=False)

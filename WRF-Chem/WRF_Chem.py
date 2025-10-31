@@ -13,6 +13,7 @@ from datetime import datetime
 import matplotlib.pyplot as plt
 from wrf import getvar,to_np,ALL_TIMES
 import pandas as pd
+from scipy.integrate import simps
 
 
 # ------------------------------------
@@ -66,9 +67,9 @@ def read_WF_data(inpath,year,mon,day):
 
     return EC550,height_agl/1000,lat,lon
 
-def choose_LL_data(EC,lat,lon,range=(114,119,36,41)):
-    lat[(lat < range[2]) & (lat > range[3])] = np.nan
-    lon[(lon < range[0]) & (lon > range[1])] = np.nan
+def choose_LL_data(EC,lat,lon,research_range=(114,119,36,41)):
+    lat[(lat < research_range[2]) & (lat > research_range[3])] = np.nan
+    lon[(lon < research_range[0]) & (lon > research_range[1])] = np.nan
     nan_mask = np.isnan(lat) | np.isnan(lon)
     nan_mask_3d = np.repeat(nan_mask[np.newaxis,:,:],EC.shape[0],axis=0)
     #print(nan_mask_3d.shape,EC.shape)
@@ -283,7 +284,7 @@ def data_processing(result):
 '''EXTCOF55\XLAT\XLONG'''
 
 if __name__=="__main__":
-    input_path="/data3/jjxiong/WRF-Chem/WRF-3.9/run-36/"
+    input_path="/data3/jjxiong/WRF-Chem/WRF-3.9/run-33-review3/"
     output_path="/data2/jjxiong/figure/WRF-Chem/resample_level/run32_AGL/"
     year=2017
     mon=7
@@ -325,12 +326,34 @@ if __name__=="__main__":
     b = str(d)
     c = b.split('-')
 
-    plt.figure(figsize=(4,6))
-    plt.plot(x,y)
-    plt.axis([0,1,0,6])
-    plt.xlabel("EC(km-1)")
-    plt.ylabel("Altitude[km]")
-    plt.title(f'{c[0]}-{c[1]}-WRF-Chem-EC')
-    filename=f'{c[0]}-{c[1]}-WRF-Chem-EC.png'
-    #plt.savefig(output_path + filename)
-    plt.show()
+    #plt.figure(figsize=(4,6))
+    #plt.plot(x,y)
+    #plt.axis([0,1,0,6])
+    #plt.xlabel("EC(km-1)")
+    #plt.ylabel("Altitude[km]")
+    #plt.title(f'{c[0]}-{c[1]}-WRF-Chem-EC')
+    #filename=f'{c[0]}-{c[1]}-WRF-Chem-EC.png'
+    ##plt.savefig(output_path + filename)
+    #plt.show()
+
+    df = pd.DataFrame({'X': x, 'Y': y})
+    df.to_csv(f'/home/jjxiong/run33-review3.csv', index=False)
+
+    #print(f'{runs}')
+    area1 = simps(x[:13], y[:13])
+    print(area1)
+#
+    
+    area2 = simps(x[12:22], y[12:22])
+    print(area2)
+#
+#
+    
+    area3 = simps(x[21:30], y[21:30])
+    print(area3)
+
+    
+    area4 = simps(x[29:35], y[29:35])
+    print(area4)
+
+    
