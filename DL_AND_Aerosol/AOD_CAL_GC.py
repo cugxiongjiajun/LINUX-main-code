@@ -13,9 +13,23 @@ import matplotlib.pyplot as plt
 from datetime import datetime, timedelta
 import cartopy.crs as ccrs
 import cartopy.feature as cfeature
-import Resample_CALIOP
 
 # ------------------------------------
+
+def get_v_grid():
+    with open("/home/jjxiong/code/GEOS-Chem/mainlevel47.txt","r",encoding="gbk") as f:
+        data=f.readlines()
+    edg=data[::2]
+    cen=data[1::2]
+    EDG=[]
+    CEN=[]
+    for i in edg:
+        i=i[35:41]
+        EDG.append(float(i))
+    for i in cen:
+        i=i[35:41]
+        CEN.append(float(i))
+    return np.array(EDG[::-1]),np.array(CEN[::-1])
 
 def read_GC_data(input_path,year,mon,day,t):
     time = f"{year}-{mon}-{day}"
@@ -145,7 +159,7 @@ if __name__=="__main__":
     all_daily_gc = np.array(all_daily_gc)
     all_daily_cal = np.array(all_daily_cal)
 
-    al_box_edg,_ = Resample_CALIOP.get_v_grid()
+    al_box_edg,_ = get_v_grid()
     al_box = np.diff(al_box_edg)
 
     print(all_daily_gc.shape)
@@ -153,7 +167,7 @@ if __name__=="__main__":
     #求AOD
     AOD_gc = np.nansum(np.nanmean(all_daily_gc,axis=0)*al_box[1:24][np.newaxis, np.newaxis, :],axis = 2)
     AOD_cal = np.nansum(np.nanmean(all_daily_cal,axis=0)*al_box[1:24][np.newaxis, np.newaxis, :],axis = 2)
-
+    print(lon.shape, lat.shape, all_daily_gc.shape)
     
 
     # 统一色棒范围

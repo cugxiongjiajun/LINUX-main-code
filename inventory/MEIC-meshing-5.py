@@ -166,14 +166,14 @@ def save_MEIC_meshing_5(ent_dir,out_dir,year,mon):
 
 
 if __name__=="__main__":
-    for year in [2010,2011,2012,2013,2014,2015,2016,2017,2018,2019,2020]:
+    for year in [2023]:
         for mon in range(1,13):
             d = datetime.strptime("%s%s"%(year,mon), "%Y%m").date()
             b = str(d)
             c = b.split('-')
-            if os.path.exists(f'/data/jjxiong/MEIC/{c[0]}{c[1]}'):
-                shutil.rmtree(f'/data/jjxiong/MEIC/{c[0]}{c[1]}')
-            os.makedirs(f'/data/jjxiong/MEIC/{c[0]}{c[1]}')
+            if os.path.exists(f'/data/jjxiong/MEIC-v2/{c[0]}{c[1]}'):
+                shutil.rmtree(f'/data/jjxiong/MEIC-v2/{c[0]}{c[1]}')
+            os.makedirs(f'/data/jjxiong/MEIC-v2/{c[0]}{c[1]}')
             print(year,mon)
-            MEIC=save_MEIC_meshing_5(f'/data3/jjxiong/MEIC/{c[0]}-RADM2/{c[1]}',f'/data/jjxiong/MEIC/{c[0]}{c[1]}',year,mon)
+            MEIC=save_MEIC_meshing_5(f'/data3/jjxiong/MEIC/{c[0]}-RADM2-v2/{c[1]}',f'/data/jjxiong/MEIC-v2/{c[0]}{c[1]}',year,mon)
             

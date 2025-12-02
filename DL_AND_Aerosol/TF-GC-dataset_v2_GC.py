@@ -4,6 +4,7 @@
 # @ Author      :JJXiong
 # @ EndTime     :2025/10/24
 # @ Email       :2361657963@qq.com
+# @ env         :d2l_zh
 
 # ------------------------------------
 
@@ -302,8 +303,24 @@ def get_data(YEAR, EC_path, MERRA2_path,  GC_other_path):
     #print("daynight", filtered_train_dn_2d.shape)
     #print("month", filtered_train_mon_2d.shape)
 
+    # ==== ★ 新增：保存原始 ec_residual 的 5D 结构 ====
+    original_shape = train_ec_rd.shape  # (days, 24, lon, lat, 23)
+     # ==== ★ 新增：保存被保留的数据点位置（被过滤前） ====
+    valid_mask = ~np.all(np.isnan(train_ec_rd_2d), axis=1)  # shape (D*24*lon*lat)
 
-    return filtered_train_MERRA2_ML_data_2d, filtered_train_MERRA2_SL_data_2d, filtered_train_ec_rd_2d, mask, filtered_train_al_2d, height_id, filtered_train_lat_2d, filtered_train_lon_2d, filtered_train_dn_2d, filtered_train_mon_2d
+
+    return (filtered_train_MERRA2_ML_data_2d, 
+            filtered_train_MERRA2_SL_data_2d, 
+            filtered_train_ec_rd_2d, 
+            mask, 
+            filtered_train_al_2d, 
+            height_id, 
+            filtered_train_lat_2d, 
+            filtered_train_lon_2d, 
+            filtered_train_dn_2d, 
+            filtered_train_mon_2d,
+            original_shape, 
+            valid_mask)
 
 if __name__=="__main__":
     EC_path = '/data2/jjxiong/TF_GC_inputdata/CAL_and_GC/'
@@ -311,31 +328,34 @@ if __name__=="__main__":
     GC_other_path = '/data2/jjxiong/GC/jjxiong-GC-other/'
     
     ##########################-------train----------#######################
-    #YEAR = [2017, 2019]
-    #x_profile, x_global, target, mask, height_value, height_id, lat, lon, daynight, month = get_data(YEAR, EC_path, MERRA2_path,GC_other_path)
-    #
-#
-    #train_data = {
-    #    "x_profile": torch.from_numpy(x_profile).float(),
-    #    "x_global": torch.from_numpy(x_global).float(),
-    #    "target": torch.from_numpy(target).float(),
-    #    "mask": torch.from_numpy(mask).bool(),
-    #    "height_value": torch.from_numpy(height_value).float(),
-    #    "height_id": height_id.long(),  # 整数用long类型
-    #    "lat": torch.from_numpy(lat).float(),
-    #    "lon": torch.from_numpy(lon).float(),
-    #    "daynight": torch.from_numpy(daynight).long(),    # 0/1用long类型
-    #    "month": torch.from_numpy(month).long()           # 月份用long类型
-    #}
-    #
-    #os.makedirs("/data2/jjxiong/TF_GC_inputdata/train_var1", exist_ok=True)
-    #torch.save(train_data, "/data2/jjxiong/TF_GC_inputdata/train_var1/train_data_exp2.pt")
-    #print("✅ 数据已保存完成！")
+    YEAR = [2017, 2019]
+    x_profile, x_global, target, mask, height_value, height_id, lat, lon, daynight, month, original_shape, valid_mask = get_data(YEAR, EC_path, MERRA2_path,GC_other_path)
+    
+
+    train_data = {
+        "x_profile": torch.from_numpy(x_profile).float(),
+        "x_global": torch.from_numpy(x_global).float(),
+        "target": torch.from_numpy(target).float(),
+        "mask": torch.from_numpy(mask).bool(),
+        "height_value": torch.from_numpy(height_value).float(),
+        "height_id": height_id.long(),  # 整数用long类型
+        "lat": torch.from_numpy(lat).float(),
+        "lon": torch.from_numpy(lon).float(),
+        "daynight": torch.from_numpy(daynight).long(),    # 0/1用long类型
+        "month": torch.from_numpy(month).long(),           # 月份用long类型
+        # ==== ★ 新增 ====
+        "original_shape": original_shape,  # tuple，例如 (365,24,33,31,23)
+        "valid_mask": valid_mask          # shape (365*24*33*31,)
+    }
+    
+    os.makedirs("/data2/jjxiong/TF_GC_inputdata/train_var1", exist_ok=True)
+    torch.save(train_data, "/data2/jjxiong/TF_GC_inputdata/train_var1/train_data_exp4.pt")
+    print("✅ 数据已保存完成！")
 
     
     ##########################-------val----------#######################
     YEAR = [2018]
-    x_profile1, x_global1, target1, mask1, height_value1, height_id1, lat1, lon1, daynight1, month1 = get_data(YEAR, EC_path, MERRA2_path,GC_other_path)
+    x_profile1, x_global1, target1, mask1, height_value1, height_id1, lat1, lon1, daynight1, month1, original_shape1, valid_mask1 = get_data(YEAR, EC_path, MERRA2_path,GC_other_path)
 
     val_data = {
         "x_profile": torch.from_numpy(x_profile1).float(),
@@ -347,9 +367,12 @@ if __name__=="__main__":
         "lat": torch.from_numpy(lat1).float(),
         "lon": torch.from_numpy(lon1).float(),
         "daynight": torch.from_numpy(daynight1).long(),    # 0/1用long类型
-        "month": torch.from_numpy(month1).long()           # 月份用long类型
+        "month": torch.from_numpy(month1).long(),           # 月份用long类型
+        # ==== ★ 新增 ====
+        "original_shape": original_shape1,  # tuple，例如 (365,24,33,31,23)
+        "valid_mask": valid_mask1          # shape (365*24*33*31,)
     }
     os.makedirs("/data2/jjxiong/TF_GC_inputdata/train_var1", exist_ok=True)
-    torch.save(val_data, "/data2/jjxiong/TF_GC_inputdata/train_var1/val_data_exp2.pt")
+    torch.save(val_data, "/data2/jjxiong/TF_GC_inputdata/train_var1/val_data_exp4.pt")
     print("✅ 数据已保存完成！")
 

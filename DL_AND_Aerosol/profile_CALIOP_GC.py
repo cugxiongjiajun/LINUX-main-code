@@ -33,7 +33,7 @@ def read_CALIOP_data(CALIOP_PATH,year,mon,day):
     date = datetime.strptime(time, "%Y-%m-%d").date()
     b = str(date)
     c = b.split('-')
-    f = nc.Dataset(CALIOP_PATH + f'TF-GC-inputdata-EC-{c[0]}{c[1]}{c[2]}.nc', 'r')
+    f = nc.Dataset(CALIOP_PATH + f'TF-GC-inputdata-EC-{c[0]}{c[1]}{c[2]}-ec_gc_nan.nc', 'r')
     ec_cal = f['EC_cal'][:][:,:,:,:]#(时间、经度、维度、高度)
     ec_gc = f['EC_gc'][:][:,:,:,:]#(时间、经度、维度、高度)
     ec_residual = f['EC_residual'][:][:,:,:,:]#(时间、经度、维度、高度)
@@ -41,8 +41,8 @@ def read_CALIOP_data(CALIOP_PATH,year,mon,day):
     lat = f['lat'][:]
     al = f['al'][:]
 
-    ec_gc = replace_abnormal_values(ec_gc)
-    ec_residual = replace_abnormal_values(ec_residual)
+    #ec_gc = replace_abnormal_values(ec_gc)
+    #ec_residual = replace_abnormal_values(ec_residual)
 
     return lon,lat,np.nanmean(ec_cal,axis = 0),np.nanmean(ec_gc,axis = 0),np.nanmean(ec_residual,axis = 0),al
 
@@ -163,8 +163,8 @@ def delta_plot_profiles(all_daily_gc, all_daily_cal, al, q_low=0.5, q_high=0.9):
 
 
 if __name__=="__main__":
-    CALIOP_PATH = '/data2/jjxiong/TF_GC_inputdata/CAL_and_GC/'
-    year = 2019
+    CALIOP_PATH = '/data2/jjxiong/TF_GC_inputdata/CAL_and_GC_elevation/'
+    year = 2017
     #mon = 1
     #day = 1
     t = '*'

@@ -32,4 +32,4 @@ def count_nc_variables_netcdf4(nc_file_path):
     return variable_count, list(variables.keys())
 
 # 使用示例
-count, names = count_nc_variables_netcdf4('/data2/jjxiong/GC/jjxiong-GC-other/resample-GC-other-morelayer-20191223.nc')
+count, names = count_nc_variables_netcdf4('/data3/jjxiong/GEOS-OUTPUT/HEMCO_diagnostics.201701010000.nc')

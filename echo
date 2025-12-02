@@ -1,2 +1,2 @@
-export DISPLAY="localhost:19.0"
+export DISPLAY="localhost:15.0"
 echo $DISPLAY

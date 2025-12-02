@@ -22,7 +22,6 @@ def read_GC_data(input_path,year,mon,day):
     ec = f['EC_model'][:]
 
     return ec
-
 def read_CALIOP_data(CALIOP_PATH,year,mon,day,t):
     time = f"{year}-{mon}-{day}"
     date = datetime.strptime(time, "%Y-%m-%d").date()

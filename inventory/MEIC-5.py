@@ -17,7 +17,7 @@ from datetime import datetime
 
 # ------------------------------------
 
-def save_MEIC_meshing_5(ent_dir,out_dir,year,mon):
+def save_MEIC_meshing_5(ent_dir,out_dir,year,mon,type):
     #清空输出路径
     if os.path.exists(out_dir):
         files = os.listdir(out_dir)
@@ -38,7 +38,7 @@ def save_MEIC_meshing_5(ent_dir,out_dir,year,mon):
     b = str(d)
     c = b.split('-')
 
-    f = Nio.open_file(out_dir+'/'+f'MEIC-{c[0]}-{c[1]}'+'tpt'+'.nc','c')
+    f = Nio.open_file(out_dir+'/'+f'MEIC-{c[0]}-{c[1]}'+f'{type}'+'.nc','c')
 
     f.title = f'MEIC {c[0]}-{c[1]} emissions data'
     f.Contact = '2361657963@qq.com'
@@ -156,7 +156,7 @@ def save_MEIC_meshing_5(ent_dir,out_dir,year,mon):
 
         f.variables[f'{j}'].long_name = f"Total monthly {j} emissions of tpt department"
 
-        f.variables[f'{j}'][:] = tpt
+        f.variables[f'{j}'][:] = rdt
 
     f.close()
         
@@ -166,14 +166,15 @@ def save_MEIC_meshing_5(ent_dir,out_dir,year,mon):
 
 
 if __name__=="__main__":
-    for year in [2010,2011,2012,2013,2014,2015,2016,2017,2018,2019,2020]:
+    type = 'rdt'
+    for year in [2023]:
         for mon in range(1,13):
             d = datetime.strptime("%s%s"%(year,mon), "%Y%m").date()
             b = str(d)
             c = b.split('-')
-            if os.path.exists(f'/data/jjxiong/MEIC/tpt_{c[0]}{c[1]}'):
-                shutil.rmtree(f'/data/jjxiong/MEIC/tpt_{c[0]}{c[1]}')
-            os.makedirs(f'/data/jjxiong/MEIC/tpt_{c[0]}{c[1]}')
+            if os.path.exists(f'/data/jjxiong/MEIC/rdt_{c[0]}{c[1]}'):
+                shutil.rmtree(f'/data/jjxiong/MEIC/rdt_{c[0]}{c[1]}')
+            os.makedirs(f'/data/jjxiong/MEIC-v2/rdt_{c[0]}{c[1]}')
             print(year,mon)
-            MEIC=save_MEIC_meshing_5(f'/data3/jjxiong/MEIC/{c[0]}-RADM2/{c[1]}',f'/data/jjxiong/MEIC/tpt_{c[0]}{c[1]}',year,mon)
+            MEIC=save_MEIC_meshing_5(f'/data3/jjxiong/MEIC/{c[0]}-RADM2-v2/{c[1]}',f'/data/jjxiong/MEIC-v2/rdt_{c[0]}{c[1]}',year,mon,type)
             
