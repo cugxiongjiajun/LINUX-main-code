@@ -194,5 +194,4 @@ if k!=0:
     cbar=plt.colorbar(contour,cax=cbar_ax,orientation='horizontal')
     cbar.set_label('Terrain Height (m)',fontsize=13.5)
 
-plt.title('Region of simulation',pad=380)
 plt.show()

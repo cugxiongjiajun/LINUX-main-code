@@ -98,7 +98,7 @@ def save_resample_MERRA2(path, outpath, year, mon, day):
     # 1. 获取原始 MERRA2 数据 (已插值时间，原始层)
     raw_vars, lat_subset, lon_subset = get_MERRA2_data_raw(
         path, year, mon, day, 
-        lat_range=(0, 60), lon_range=(70, 150)
+        lat_range=(26, 54), lon_range=(-130, -70)
     )
     
     if not raw_vars:
@@ -160,12 +160,12 @@ def save_resample_MERRA2(path, outpath, year, mon, day):
 
 if __name__=="__main__":
     path = "/data/gcdata/ExtData/GEOS_2x2.5/MERRA2/"
-    outpath = '/data2/jjxiong/MERRA2_resample_v2_elevation/' # 确保此目录存在
+    outpath = '/data2/jjxiong/MERRA2_resample_v2_elevation_NA/' # 确保此目录存在
     
     # 测试一天
     #save_resample_MERRA2(path, outpath, 2019, 1, 1)
     
-    for year in [2017,2018,2019]:
+    for year in [2018]:
         for mon in range(1, 13):
              # 简单的日期逻辑
             if mon in [1, 3, 5, 7, 8, 10, 12]: daynum = 31

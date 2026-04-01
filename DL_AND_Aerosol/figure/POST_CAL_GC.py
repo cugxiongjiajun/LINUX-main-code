@@ -44,7 +44,7 @@ def read_EC_data_day(EC_path,year,mon,day):
     date = datetime.strptime(time, "%Y-%m-%d").date()
     b = str(date)
     c = b.split('-')
-    f = nc.Dataset(EC_path + f'TF-GC-inputdata-EC-{c[0]}{c[1]}{c[2]}.nc', 'r')
+    f = nc.Dataset(EC_path + f'TF-GC-inputdata-EC-{c[0]}{c[1]}{c[2]}-ec_gc_nan.nc', 'r')
     ec_cal = f['EC_cal'][:][:,:,:,:]#(时间、经度、维度、高度)
     ec_gc = f['EC_gc'][:][:,:,:,:]#(时间、经度、维度、高度)
     
@@ -134,8 +134,8 @@ def get_EC_data(YEAR, EC_path):
     return filtered_ec_cal_year_2d, filtered_ec_gc_year_2d, filtered_train_ec_rd_2d, filtered_year_new_2d[:,0], filtered_mon_new_2d[:,0], filtered_day_new_2d[:,0], filtered_hour_new_2d[:,0]
 
 if __name__=="__main__":
-    EC_path = '/data2/jjxiong/TF_GC_inputdata/CAL_and_GC/'
-    YEAR = [2017,2019]
+    EC_path = '/data2/jjxiong/TF_GC_inputdata/CAL_and_GC_elevation_NA/'
+    YEAR = [2018]
     CAL_EC_train, GC_EC_train, RD_EC_train, year_train, mon_train, day_train, hour_train = get_EC_data(YEAR, EC_path)
     #print(CAL_EC_train.shape,GC_EC_train.shape,RD_EC_train.shape)
     print(np.unique(mon_train),np.unique(day_train),np.unique(hour_train))
@@ -192,8 +192,8 @@ if __name__=="__main__":
     CAL_EC_val, GC_EC_val, RD_EC_val, year_val, mon_val, day_val, hour_val = get_EC_data(YEAR2, EC_path)
     print(np.unique(mon_val),np.unique(day_val),np.unique(hour_val))
 
-    OUTPUT_PATH = '/data2/jjxiong/TF_GC_outputdata/exp2/'
-    f = nc.Dataset(OUTPUT_PATH + 'exp2_input_ec_Data' + '.nc', 'w', format='NETCDF4')
+    OUTPUT_PATH = '/data2/jjxiong/TF_GC_outputdata/exp100_cv/'
+    f = nc.Dataset(OUTPUT_PATH + 'exp100_cv_input_ec_Data' + '.nc', 'w', format='NETCDF4')
     f.createDimension('sample_train', CAL_EC_train.shape[0])
     f.createDimension('al', CAL_EC_train.shape[1])
     f.createDimension('sample_val', CAL_EC_val.shape[0])

@@ -166,7 +166,7 @@ def save_MEIC_meshing_5(ent_dir,out_dir,year,mon):
 
 
 if __name__=="__main__":
-    for year in [2023]:
+    for year in [2021]:
         for mon in range(1,13):
             d = datetime.strptime("%s%s"%(year,mon), "%Y%m").date()
             b = str(d)

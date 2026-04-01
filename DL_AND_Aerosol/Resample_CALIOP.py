@@ -94,7 +94,7 @@ def get_bin(n):
     res = sbin.zfill(16)
     return res
 
-def quality_control(lon, lat, time, EC, ECU, EQF, AVD, CAD, CF, surface_altitude, T,  sat_altitude, range1=[70, 150, 0, 60]):
+def quality_control(lon, lat, time, EC, ECU, EQF, AVD, CAD, CF, surface_altitude, T,  sat_altitude, range1=[-130, -70, 25, 55]):
     """
     改进的质量控制函数
     """
@@ -354,7 +354,7 @@ def resample_EC_by_elevation_vectorized(EC_hourly, elevation_hourly, edg, cen):
     
     return EC_resampled
 
-def resample_ec(EC, lon, lat, lon_range=(68.75, 151.25), lat_range=(-1, 61)):
+def resample_ec(EC, lon, lat, lon_range=(-131.25, -68.75), lat_range=(25, 55)):
     #print(f"Input time shape: {time.shape}")
     lon_min, lon_max = lon_range[0], lon_range[1]
     lat_min, lat_max = lat_range[0], lat_range[1]
@@ -404,6 +404,10 @@ def save_model(input_filename, year, mon, day , out_filename):
     b = str(date)
     c = b.split('-')
     lon,lat,time,EC,ECU,EQF,AVD,CAD,CF,surface_altitude,T = read_calipso_l2_day(input_filename,year,mon,day)
+    # --- 添加这行调试代码 ---
+    print(f"File Lon range: {np.min(lon)} to {np.max(lon)}")
+    print(f"File Lat range: {np.min(lat)} to {np.max(lat)}")
+    # ----------------------
     EC_QC,time_QC,lon_QC,lat_QC,elevation_QC = quality_control(lon,lat,time,EC,ECU,EQF,AVD,CAD,CF,surface_altitude,T,sat_altitude)
     EC_hourly = reshape_EC_to_hourly(EC_QC, time_QC)
     lon_hourly = reshape_var_to_hourly(lon_QC, time_QC)
@@ -411,7 +415,7 @@ def save_model(input_filename, year, mon, day , out_filename):
     elevation_hourly = reshape_EC_to_hourly(elevation_QC, time_QC)
     edg, cen = get_v_grid()
     EC_V = resample_EC_by_elevation_vectorized(EC_hourly, elevation_hourly, edg, cen)
-    lon_new,lat_new,ec_new = resample_ec(EC_V,lon_hourly,lat_hourly,lon_range=(68.75, 151.25), lat_range=(-1, 61))
+    lon_new,lat_new,ec_new = resample_ec(EC_V,lon_hourly,lat_hourly,lon_range=(-131.25, -68.75), lat_range=(25, 55))
 
     newfile = nc.Dataset(out_filename + f'resample-caliop-{c[0]}{c[1]}{c[2]}' + '.nc', 'w', format='NETCDF4')
     newfile.title = f'CALIOP-EC-{c[0]}{c[1]}{c[2]}'
@@ -459,11 +463,14 @@ if __name__=="__main__":
     #lon_new,lat_new,ec_new = resample_ec( EC_V,lon_hourly,lat_hourly,lon_range=(68.75, 151.25), lat_range=(-1, 61))
 
 
-    input_filename = '/data2/jjxiong/CAL_L2_AP_4.51_70_150_0_60/'
-    out_filename = '/data2/jjxiong/CAL_L2_AP_4.51_70_150_0_60_resample/'
+    #input_filename = '/data2/jjxiong/CAL_L2_AP_4.51_70_150_0_60/'
+    #out_filename = '/data2/jjxiong/CAL_L2_AP_4.51_70_150_0_60_resample/'
+
+    input_filename = '/data2/jjxiong/CAL_L2_AP_4.51_-130_-70_25_55/'
+    out_filename = '/data2/jjxiong/CAL_L2_AP_4.51_-130_-70_25_55_resample/'
 
     
-    for year in [2017]:
+    for year in [2018]:
         for mon in range(1,13):
             if mon in [1, 3, 5, 7, 8, 10, 12]:
                 daynum = 31

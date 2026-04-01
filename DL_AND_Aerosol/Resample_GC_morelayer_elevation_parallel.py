@@ -82,7 +82,7 @@ def get_latlon_indices(lat, lon, lat_range, lon_range):
     
     return lat_indices, lon_indices
 
-def get_GC_var_day(PATH, year, mon, day, lat_range=(0, 60), lon_range=(70, 150)):
+def get_GC_var_day(PATH, year, mon, day, lat_range=(26, 54), lon_range=(-130, -70)):
     d = datetime.strptime("%s%s%s"%(year,mon,day), "%Y%m%d").date()
     b = str(d)
     c = b.split('-')
@@ -149,7 +149,7 @@ def resample_multiple_vars(year, mon, day, path, var_dict, lat_subset, lon_subse
     with nc.Dataset(sample_file) as f:
         lat = f['lat'][:]
         lon = f['lon'][:]
-        lat_idx, lon_idx = get_latlon_indices(lat, lon, lat_range=(0, 60), lon_range=(70, 150))
+        lat_idx, lon_idx = get_latlon_indices(lat, lon, lat_range=(26, 54), lon_range=(-130, -70))
         lat_s, lat_e = lat_idx[0], lat_idx[-1] + 1
         lon_s, lon_e = lon_idx[0], lon_idx[-1] + 1
         
@@ -322,8 +322,8 @@ def main_parallel():
     并行处理主函数
     """
     path = '/data3/jjxiong/GEOS-OUTPUT/'
-    outpath = '/data2/jjxiong/GC/jjxiong-GC-other-elevation/'
-    years = [2018,2019]  # 可以扩展为多个年份
+    outpath = '/data2/jjxiong/GC/jjxiong-GC-other-elevation-NA/'
+    years = [2018]  # 可以扩展为多个年份
     
     # 生成所有任务
     tasks = generate_date_tasks(path, outpath, years)

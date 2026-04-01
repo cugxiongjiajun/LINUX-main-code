@@ -4,7 +4,7 @@ from scipy import stats
 
 try:
     # 使用PyTorch加载文件
-    data = torch.load('/data2/jjxiong/TF_GC_inputdata/train_var1/train_data_exp2.pt', weights_only=False)
+    data = torch.load('/data2/jjxiong/TF_GC_inputdata/train_var2/full_data_exp23.pt', weights_only=False)
     print(f"PyTorch加载成功，数据类型: {type(data)}")
     
     # 提取所有需要的变量
@@ -13,6 +13,8 @@ try:
     daynight = data['daynight']
     mask = data['mask']
     
+    print('targe最大值:',np.nanmax(target))
+    print('targe最小值:',np.nanmin(target))
     print(f"target形状: {target.shape}")
     print(f"height_value形状: {height_value.shape}")
     print(f"daynight形状: {daynight.shape}")

@@ -41,7 +41,7 @@ def read_CALIOP_data_47(CALIOP_PATH,year,mon,day):
 
     return lon,lat,ec_cal,al
 
-def extract_var_by_latlon_robust(lat, lon, var, lat_range = (0, 60), lon_range= (70, 150), return_indices=False):
+def extract_var_by_latlon_robust(lat, lon, var, lat_range = (26, 54), lon_range= (-130, -70), return_indices=False):
     lon_min, lon_max = lon_range
     if lon_max < lon_min:
         lon_mask = (lon >= lon_min) | (lon <= lon_max)

@@ -24,7 +24,7 @@ else:
 
 path = '/data2/jjxiong/TF_GC_outputdata/exp2/'
 cal_gc_name = 'exp2_input_ec_Data.nc'
-tf_name = f'predictions_{x}_exp2_v11.nc'
+tf_name = f'predictions_{x}_exp2_v24.nc'
 
 # 读取数据
 cal_ec = nc.Dataset(path + cal_gc_name, 'r')[f'CAL_EC_{x}'][:]

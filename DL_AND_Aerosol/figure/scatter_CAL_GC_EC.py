@@ -171,8 +171,8 @@ if __name__ == "__main__":
         x = 'val'
 
     # 文件路径
-    nc_file_path = "/data2/jjxiong/TF_GC_outputdata/exp2/exp2_input_ec_Data.nc"
-    output_image_path = "/data2/jjxiong/TF_GC_outputdata/exp2/CAL_GC_EC_scatter_density_plot.png"
+    nc_file_path = "/data2/jjxiong/TF_GC_outputdata/exp21_cv/exp21_cv_input_ec_Data.nc"
+    output_image_path = "/data2/jjxiong/TF_GC_outputdata/exp21/CAL_GC_EC_scatter_density_plot.png"
     
     # 创建输出目录（如果不存在）
     os.makedirs(os.path.dirname(output_image_path), exist_ok=True)

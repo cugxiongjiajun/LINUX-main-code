@@ -143,7 +143,7 @@ def plot_EC_density_scatter(nc_file_path, TF_GC_Data_path, x, output_path=None, 
 
 # 使用示例
 if __name__ == "__main__":
-    a = 1
+    a = 12
     if a == 1:
         x = 'train'
     else:
@@ -152,7 +152,7 @@ if __name__ == "__main__":
     # 文件路径
     nc_file_path = "/data2/jjxiong/TF_GC_outputdata/exp2/exp2_input_ec_Data.nc"
     output_image_path = "/data2/jjxiong/TF_GC_outputdata/exp2/CAL_GC_EC_scatter_density_plot.png"
-    TF_GC_Data_path = f"/data2/jjxiong/TF_GC_outputdata/exp2/predictions_{x}_exp2_v19.nc"
+    TF_GC_Data_path = f"/data2/jjxiong/TF_GC_outputdata/exp2/predictions_{x}_exp2_v25.nc"
     
     # 创建输出目录（如果不存在）
     os.makedirs(os.path.dirname(output_image_path), exist_ok=True)

@@ -49,10 +49,10 @@ def reconstruct_ec_data(input_path, output_path, cal_gc_path,inpur_EC_name,train
     # ==========================================
     print("正在读取经纬度坐标列...")
     try:
-        lat_train = pred_train['latitude'][:]
-        lon_train = pred_train['longitude'][:]
-        lat_val = pred_val['latitude'][:]
-        lon_val = pred_val['longitude'][:]
+        lat_train = pred_train['lat'][:]
+        lon_train = pred_train['lon'][:]
+        lat_val = pred_val['lat'][:]
+        lon_val = pred_val['lon'][:]
     except KeyError:
         print("错误：在 exp2_input_ec_Data.nc 中找不到 'lat_train' 或 'lon_train' 等变量。")
         print("复原数据必须依赖原始数据点的经纬度坐标。")
@@ -248,14 +248,14 @@ def save_to_netcdf(filename, EC_cal, EC_gc, EC_tf, lon_2d, lat_2d, al, year, mon
 
 if __name__ == "__main__":
     # 路径设置
-    input_path = '/data2/jjxiong/TF_GC_outputdata/exp2/'
-    output_path = '/data2/jjxiong/TF_GC_outputdata/resample/exp2/v24/'
-    cal_gc_path = '/data2/jjxiong/TF_GC_inputdata/CAL_and_GC/'
+    input_path = '/data2/jjxiong/TF_GC_outputdata/exp100_cv/'
+    output_path = '/data2/jjxiong/TF_GC_outputdata/resample/exp100_cv/v28/'
+    cal_gc_path = '/data2/jjxiong/TF_GC_inputdata/CAL_and_GC_elevation_NA/'
 
-    inpur_EC_name='exp2_input_ec_Data.nc'
-    train_name='predictions_train_exp2_v24.nc'
-    val_name='predictions_val_exp2_v24.nc'
-    version = 'v24'
+    inpur_EC_name='exp100_cv_input_ec_Data.nc'
+    train_name='correction_2018_NA2018.nc'
+    val_name='correction_2018_NA2018.nc'
+    version = 'v28'
     
     # 确保输出目录存在
     os.makedirs(output_path, exist_ok=True)

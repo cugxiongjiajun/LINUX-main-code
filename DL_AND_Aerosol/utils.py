@@ -81,7 +81,7 @@ def resample_multiple_vars(year, mon, day, path, var_dict, lat_subset, lon_subse
     with nc.Dataset(sample_file) as f:
         lat = f['lat'][:]
         lon = f['lon'][:]
-        lat_idx, lon_idx = get_latlon_indices(lat, lon, lat_range=(0, 60), lon_range=(70, 150))
+        lat_idx, lon_idx = get_latlon_indices(lat, lon, lat_range=(26, 54), lon_range=(-130, -70))
         lat_s, lat_e = lat_idx[0], lat_idx[-1] + 1
         lon_s, lon_e = lon_idx[0], lon_idx[-1] + 1
         
